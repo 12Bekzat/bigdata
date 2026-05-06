@@ -1,0 +1,870 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< com.global:trends >--------------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:4.0.6:run (default-cli) > test-compile @ trends >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ trends ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ trends ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ trends ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ trends ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< spring-boot:4.0.6:run (default-cli) < test-compile @ trends <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:4.0.6:run (default-cli) @ trends ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-05-05T11:34:04.982+05:00  INFO 30396 --- [trends] [           main] com.global.trends.TrendsApplication      : Starting TrendsApplication using Java 17.0.12 with PID 30396 (C:\Users\toleu\Desktop\bigdata\backend\trends\target\classes started by toleu in C:\Users\toleu\Desktop\bigdata\backend\trends)
+2026-05-05T11:34:04.985+05:00  INFO 30396 --- [trends] [           main] com.global.trends.TrendsApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-05-05T11:34:04.985+05:00 DEBUG 30396 --- [trends] [           main] o.s.boot.SpringApplication               : Loading source class com.global.trends.TrendsApplication
+2026-05-05T11:34:05.014+05:00 DEBUG 30396 --- [trends] [           main] ConfigServletWebServerApplicationContext : Refreshing org.springframework.boot.web.server.servlet.context.AnnotationConfigServletWebServerApplicationContext@4ae9cfc1
+2026-05-05T11:34:05.320+05:00  INFO 30396 --- [trends] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-05T11:34:05.333+05:00 DEBUG 30396 --- [trends] [           main] o.s.b.a.AutoConfigurationPackages        : @EnableAutoConfiguration was declared on a class in the package 'com.global.trends'. Automatic @Repository and @Entity scanning is enabled.
+2026-05-05T11:34:05.361+05:00  INFO 30396 --- [trends] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 34 ms. Found 5 JPA repository interfaces.
+2026-05-05T11:34:05.641+05:00 DEBUG 30396 --- [trends] [           main] o.s.b.t.s.TomcatServletWebServerFactory  : Code archive: C:\Users\toleu\.m2\repository\org\springframework\boot\spring-boot-web-server\4.0.6\spring-boot-web-server-4.0.6.jar
+2026-05-05T11:34:05.643+05:00 DEBUG 30396 --- [trends] [           main] o.s.b.t.s.TomcatServletWebServerFactory  : Code archive: C:\Users\toleu\.m2\repository\org\springframework\boot\spring-boot-web-server\4.0.6\spring-boot-web-server-4.0.6.jar
+2026-05-05T11:34:05.643+05:00 DEBUG 30396 --- [trends] [           main] o.s.b.t.s.TomcatServletWebServerFactory  : None of the document roots [src/main/webapp, public, static] point to a directory and will be ignored.
+2026-05-05T11:34:05.659+05:00  INFO 30396 --- [trends] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-05-05T11:34:05.667+05:00  INFO 30396 --- [trends] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-05T11:34:05.668+05:00  INFO 30396 --- [trends] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-05-05T11:34:05.701+05:00 DEBUG 30396 --- [trends] [           main] b.w.c.s.WebApplicationContextInitializer : Published root WebApplicationContext as ServletContext attribute with name [org.springframework.web.context.WebApplicationContext.ROOT]
+2026-05-05T11:34:05.701+05:00  INFO 30396 --- [trends] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 687 ms
+2026-05-05T11:34:05.718+05:00 DEBUG 30396 --- [trends] [           main] o.s.b.w.s.ServletContextInitializerBeans : Mapping filters: characterEncodingFilter urls=[/*] order=-2147483648, formContentFilter urls=[/*] order=-9900, requestContextFilter urls=[/*] order=-105, corsFilter urls=[/*] order=2147483647
+2026-05-05T11:34:05.719+05:00 DEBUG 30396 --- [trends] [           main] o.s.b.w.s.ServletContextInitializerBeans : Mapping servlets: dispatcherServlet urls=[/]
+2026-05-05T11:34:05.731+05:00 DEBUG 30396 --- [trends] [           main] o.s.b.s.f.OrderedRequestContextFilter    : Filter 'requestContextFilter' configured for use
+2026-05-05T11:34:05.734+05:00 DEBUG 30396 --- [trends] [           main] o.springframework.web.filter.CorsFilter  : Filter 'corsFilter' configured for use
+2026-05-05T11:34:05.734+05:00 DEBUG 30396 --- [trends] [           main] o.s.b.s.f.OrderedCharacterEncodingFilter : Filter 'characterEncodingFilter' configured for use
+2026-05-05T11:34:05.734+05:00 DEBUG 30396 --- [trends] [           main] o.s.b.s.filter.OrderedFormContentFilter  : Filter 'formContentFilter' configured for use
+2026-05-05T11:34:05.815+05:00  INFO 30396 --- [trends] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-05-05T11:34:05.842+05:00  INFO 30396 --- [trends] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.12.Final
+2026-05-05T11:34:06.098+05:00  INFO 30396 --- [trends] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-05T11:34:06.119+05:00  INFO 30396 --- [trends] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-05T11:34:06.230+05:00  INFO 30396 --- [trends] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@65d90b7f
+2026-05-05T11:34:06.232+05:00  INFO 30396 --- [trends] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-05T11:34:06.253+05:00  WARN 30396 --- [trends] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-05-05T11:34:06.269+05:00  INFO 30396 --- [trends] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/trends]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.4
+	Default catalog/schema: trends/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-05T11:34:06.760+05:00  INFO 30396 --- [trends] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-05T11:34:06.806+05:00  INFO 30396 --- [trends] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-05T11:34:06.856+05:00  INFO 30396 --- [trends] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-05-05T11:34:07.155+05:00 DEBUG 30396 --- [trends] [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 17 mappings in 'requestMappingHandlerMapping'
+2026-05-05T11:34:07.171+05:00 DEBUG 30396 --- [trends] [           main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2026-05-05T11:34:07.182+05:00 DEBUG 30396 --- [trends] [           main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 2 RequestBodyAdvice, 1 ResponseBodyAdvice
+2026-05-05T11:34:07.204+05:00 DEBUG 30396 --- [trends] [           main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 0 @ExceptionHandler, 1 ResponseBodyAdvice
+2026-05-05T11:34:07.251+05:00  INFO 30396 --- [trends] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-05-05T11:34:07.256+05:00 DEBUG 30396 --- [trends] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+
+============================
+CONDITIONS EVALUATION REPORT
+============================
+
+
+Positive matches:
+-----------------
+
+   AopAutoConfiguration matched:
+      - @ConditionalOnBooleanProperty (spring.aop.auto=true) matched (OnPropertyCondition)
+
+   AopAutoConfiguration.AspectJAutoProxyingConfiguration matched:
+      - @ConditionalOnClass found required class 'org.aspectj.weaver.Advice' (OnClassCondition)
+
+   AopAutoConfiguration.AspectJAutoProxyingConfiguration.CglibAutoProxyConfiguration matched:
+      - @ConditionalOnBooleanProperty (spring.aop.proxy-target-class=true) matched (OnPropertyCondition)
+
+   ApplicationAvailabilityAutoConfiguration#applicationAvailability matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.availability.ApplicationAvailability; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataJpaRepositoriesAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.data.jpa.repository.JpaRepository' (OnClassCondition)
+      - @ConditionalOnBooleanProperty (spring.data.jpa.repositories.enabled=true) matched (OnPropertyCondition)
+      - @ConditionalOnBean (types: javax.sql.DataSource; SearchStrategy: all) found bean 'dataSource'; @ConditionalOnMissingBean (types: org.springframework.data.jpa.repository.support.JpaRepositoryFactoryBean,org.springframework.data.jpa.repository.config.JpaRepositoryConfigExtension; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourceAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'javax.sql.DataSource', 'org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType' (OnClassCondition)
+      - @ConditionalOnMissingBean (types: io.r2dbc.spi.ConnectionFactory; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourceAutoConfiguration.PooledDataSourceConfiguration matched:
+      - AnyNestedCondition 1 matched 1 did not; NestedCondition on DataSourceAutoConfiguration.PooledDataSourceCondition.PooledDataSourceAvailable PooledDataSource found supported DataSource; NestedCondition on DataSourceAutoConfiguration.PooledDataSourceCondition.ExplicitType @ConditionalOnProperty (spring.datasource.type) did not find property 'spring.datasource.type' (DataSourceAutoConfiguration.PooledDataSourceCondition)
+      - @ConditionalOnMissingBean (types: javax.sql.DataSource,javax.sql.XADataSource; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourceAutoConfiguration.PooledDataSourceConfiguration#jdbcConnectionDetails matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.jdbc.autoconfigure.JdbcConnectionDetails; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourceConfiguration.Hikari matched:
+      - @ConditionalOnClass found required class 'com.zaxxer.hikari.HikariDataSource' (OnClassCondition)
+      - @ConditionalOnProperty (spring.datasource.type=com.zaxxer.hikari.HikariDataSource) matched (OnPropertyCondition)
+      - @ConditionalOnMissingBean (types: javax.sql.DataSource; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourceInitializationAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.jdbc.datasource.init.DatabasePopulator' (OnClassCondition)
+      - SQL InitializationDatabase Initialization default value is EMBEDDED (OnSqlInitializationCondition)
+      - @ConditionalOnSingleCandidate (types: javax.sql.DataSource; SearchStrategy: all) found a single bean 'dataSource'; @ConditionalOnMissingBean (types: org.springframework.boot.sql.autoconfigure.init.ApplicationScriptDatabaseInitializer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataSourcePoolMetadataProvidersConfiguration.HikariPoolDataSourceMetadataProviderConfiguration matched:
+      - @ConditionalOnClass found required class 'com.zaxxer.hikari.HikariDataSource' (OnClassCondition)
+
+   DataSourceTransactionManagerAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'javax.sql.DataSource', 'org.springframework.jdbc.core.JdbcTemplate', 'org.springframework.transaction.TransactionManager' (OnClassCondition)
+
+   DataSourceTransactionManagerAutoConfiguration.JdbcTransactionManagerConfiguration matched:
+      - @ConditionalOnSingleCandidate (types: javax.sql.DataSource; SearchStrategy: all) found a single bean 'dataSource' (OnBeanCondition)
+
+   DataWebAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'org.springframework.data.web.PageableHandlerMethodArgumentResolver', 'org.springframework.web.servlet.config.annotation.WebMvcConfigurer' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+      - @ConditionalOnMissingBean (types: org.springframework.data.web.PageableHandlerMethodArgumentResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataWebAutoConfiguration#pageableCustomizer matched:
+      - @ConditionalOnMissingBean (types: org.springframework.data.web.config.PageableHandlerMethodArgumentResolverCustomizer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataWebAutoConfiguration#sortCustomizer matched:
+      - @ConditionalOnMissingBean (types: org.springframework.data.web.config.SortHandlerMethodArgumentResolverCustomizer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DataWebAutoConfiguration#springDataWebSettings matched:
+      - @ConditionalOnMissingBean (types: org.springframework.data.web.config.SpringDataWebSettings; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   DispatcherServletAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.web.servlet.DispatcherServlet' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+
+   DispatcherServletAutoConfiguration.DispatcherServletConfiguration matched:
+      - @ConditionalOnClass found required class 'jakarta.servlet.ServletRegistration' (OnClassCondition)
+      - Default DispatcherServlet did not find dispatcher servlet beans (DispatcherServletAutoConfiguration.DefaultDispatcherServletCondition)
+
+   DispatcherServletAutoConfiguration.DispatcherServletRegistrationConfiguration matched:
+      - @ConditionalOnClass found required class 'jakarta.servlet.ServletRegistration' (OnClassCondition)
+      - DispatcherServlet Registration did not find servlet registration bean (DispatcherServletAutoConfiguration.DispatcherServletRegistrationCondition)
+
+   DispatcherServletAutoConfiguration.DispatcherServletRegistrationConfiguration#dispatcherServletRegistration matched:
+      - @ConditionalOnBean (names: dispatcherServlet types: org.springframework.web.servlet.DispatcherServlet; SearchStrategy: all) found bean 'dispatcherServlet' (OnBeanCondition)
+
+   ErrorMvcAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'jakarta.servlet.Servlet', 'org.springframework.web.servlet.DispatcherServlet' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+
+   ErrorMvcAutoConfiguration#basicErrorController matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.webmvc.error.ErrorController; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   ErrorMvcAutoConfiguration#errorAttributes matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.webmvc.error.ErrorAttributes; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   ErrorMvcAutoConfiguration.DefaultErrorViewResolverConfiguration#conventionErrorViewResolver matched:
+      - @ConditionalOnBean (types: org.springframework.web.servlet.DispatcherServlet; SearchStrategy: all) found bean 'dispatcherServlet'; @ConditionalOnMissingBean (types: org.springframework.boot.webmvc.autoconfigure.error.ErrorViewResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   ErrorMvcAutoConfiguration.WhitelabelErrorViewConfiguration matched:
+      - @ConditionalOnBooleanProperty (spring.web.error.whitelabel.enabled=true) matched (OnPropertyCondition)
+      - ErrorTemplate Missing did not find error template view (ErrorMvcAutoConfiguration.ErrorTemplateMissingCondition)
+
+   ErrorMvcAutoConfiguration.WhitelabelErrorViewConfiguration#beanNameViewResolver matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.servlet.view.BeanNameViewResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   ErrorMvcAutoConfiguration.WhitelabelErrorViewConfiguration#defaultErrorView matched:
+      - @ConditionalOnMissingBean (names: error; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   HibernateJpaAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean', 'jakarta.persistence.EntityManager', 'org.hibernate.engine.spi.SessionImplementor' (OnClassCondition)
+
+   HibernateJpaConfiguration matched:
+      - @ConditionalOnSingleCandidate (types: javax.sql.DataSource; SearchStrategy: all) found a single bean 'dataSource' (OnBeanCondition)
+
+   HttpEncodingAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.web.filter.CharacterEncodingFilter' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+      - @ConditionalOnBooleanProperty (spring.servlet.encoding.enabled=true) matched (OnPropertyCondition)
+
+   HttpEncodingAutoConfiguration#characterEncodingFilter matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.filter.CharacterEncodingFilter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   HttpMessageConvertersAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.http.converter.HttpMessageConverter' (OnClassCondition)
+      - NoneNestedConditions 0 matched 1 did not; NestedCondition on HttpMessageConvertersAutoConfiguration.NotReactiveWebApplicationCondition.ReactiveWebApplication did not find reactive web application classes (HttpMessageConvertersAutoConfiguration.NotReactiveWebApplicationCondition)
+
+   HttpMessageConvertersAutoConfiguration.StringHttpMessageConverterConfiguration#stringHttpMessageConvertersCustomizer matched:
+      - @ConditionalOnMissingBean (types: org.springframework.http.converter.StringHttpMessageConverter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JacksonAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'tools.jackson.databind.json.JsonMapper' (OnClassCondition)
+
+   JacksonAutoConfiguration#jacksonJsonMapper matched:
+      - @ConditionalOnMissingBean (types: tools.jackson.databind.json.JsonMapper; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JacksonAutoConfiguration#jsonMapperBuilder matched:
+      - @ConditionalOnMissingBean (types: tools.jackson.databind.json.JsonMapper$Builder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JacksonAutoConfiguration.JsonProblemDetailsConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.http.ProblemDetail' (OnClassCondition)
+
+   JacksonHttpMessageConvertersConfiguration.JacksonJsonHttpMessageConverterConfiguration matched:
+      - @ConditionalOnClass found required class 'tools.jackson.databind.json.JsonMapper' (OnClassCondition)
+      - @ConditionalOnProperty (spring.http.converters.preferred-json-mapper=jackson) matched (OnPropertyCondition)
+      - @ConditionalOnBean (types: tools.jackson.databind.json.JsonMapper; SearchStrategy: all) found bean 'jacksonJsonMapper' (OnBeanCondition)
+
+   JacksonHttpMessageConvertersConfiguration.JacksonJsonHttpMessageConverterConfiguration#jacksonJsonHttpMessageConvertersCustomizer matched:
+      - @ConditionalOnMissingBean (types: org.springframework.http.converter.json.JacksonJsonHttpMessageConverter ignored: org.springframework.hateoas.server.mvc.TypeConstrainedJacksonJsonHttpMessageConverter,org.springframework.data.rest.webmvc.alps.AlpsJacksonJsonHttpMessageConverter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JdbcClientAutoConfiguration matched:
+      - @ConditionalOnSingleCandidate (types: org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate; SearchStrategy: all) found a single bean 'namedParameterJdbcTemplate'; @ConditionalOnMissingBean (types: org.springframework.jdbc.core.simple.JdbcClient; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JdbcTemplateAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'javax.sql.DataSource', 'org.springframework.jdbc.core.JdbcTemplate' (OnClassCondition)
+      - @ConditionalOnSingleCandidate (types: javax.sql.DataSource; SearchStrategy: all) found a single bean 'dataSource' (OnBeanCondition)
+
+   JdbcTemplateConfiguration matched:
+      - @ConditionalOnMissingBean (types: org.springframework.jdbc.core.JdbcOperations; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration#entityManagerFactory matched:
+      - @ConditionalOnMissingBean (types: org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean,jakarta.persistence.EntityManagerFactory; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration#entityManagerFactoryBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.jpa.EntityManagerFactoryBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration#jpaVendorAdapter matched:
+      - @ConditionalOnMissingBean (types: org.springframework.orm.jpa.JpaVendorAdapter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration#transactionManager matched:
+      - @ConditionalOnMissingBean (types: org.springframework.transaction.TransactionManager; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration.PersistenceManagedTypesConfiguration matched:
+      - @ConditionalOnMissingBean (types: org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean,jakarta.persistence.EntityManagerFactory; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JpaBaseConfiguration.PersistenceManagedTypesConfiguration#persistenceManagedTypes matched:
+      - @ConditionalOnMissingBean (types: org.springframework.orm.jpa.persistenceunit.PersistenceManagedTypes; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JtaAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'jakarta.transaction.Transaction' (OnClassCondition)
+      - @ConditionalOnBooleanProperty (spring.jta.enabled=true) matched (OnPropertyCondition)
+
+   LifecycleAutoConfiguration#defaultLifecycleProcessor matched:
+      - @ConditionalOnMissingBean (names: lifecycleProcessor; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   MultipartAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'jakarta.servlet.Servlet', 'org.springframework.web.multipart.support.StandardServletMultipartResolver', 'jakarta.servlet.MultipartConfigElement' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+      - @ConditionalOnBooleanProperty (spring.servlet.multipart.enabled=true) matched (OnPropertyCondition)
+
+   MultipartAutoConfiguration#multipartConfigElement matched:
+      - @ConditionalOnMissingBean (types: jakarta.servlet.MultipartConfigElement; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   MultipartAutoConfiguration#multipartResolver matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.multipart.MultipartResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   NamedParameterJdbcTemplateConfiguration matched:
+      - @ConditionalOnSingleCandidate (types: org.springframework.jdbc.core.JdbcTemplate; SearchStrategy: all) found a single bean 'jdbcTemplate'; @ConditionalOnMissingBean (types: org.springframework.jdbc.core.namedparam.NamedParameterJdbcOperations; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   PersistenceExceptionTranslationAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.dao.annotation.PersistenceExceptionTranslationPostProcessor' (OnClassCondition)
+
+   PersistenceExceptionTranslationAutoConfiguration#persistenceExceptionTranslationPostProcessor matched:
+      - @ConditionalOnBooleanProperty (spring.persistence.exceptiontranslation.enabled=true) matched (OnPropertyCondition)
+      - @ConditionalOnMissingBean (types: org.springframework.dao.annotation.PersistenceExceptionTranslationPostProcessor; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   PropertyPlaceholderAutoConfiguration#propertySourcesPlaceholderConfigurer matched:
+      - @ConditionalOnMissingBean (types: org.springframework.context.support.PropertySourcesPlaceholderConfigurer; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   SslAutoConfiguration#sslBundleRegistry matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.ssl.SslBundleRegistry,org.springframework.boot.ssl.SslBundles; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TaskExecutionAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor' (OnClassCondition)
+
+   TaskExecutorConfigurations.AsyncConfigurerConfiguration matched:
+      - @ConditionalOnMissingBean (types: org.springframework.scheduling.annotation.AsyncConfigurer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TaskExecutorConfigurations.SimpleAsyncTaskExecutorBuilderConfiguration#simpleAsyncTaskExecutorBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.task.SimpleAsyncTaskExecutorBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+      - @ConditionalOnThreading found PLATFORM (OnThreadingCondition)
+
+   TaskExecutorConfigurations.TaskExecutorConfiguration matched:
+      - AnyNestedCondition 1 matched 1 did not; NestedCondition on TaskExecutorConfigurations.OnExecutorCondition.ModelCondition @ConditionalOnProperty (spring.task.execution.mode=force) did not find property 'spring.task.execution.mode'; NestedCondition on TaskExecutorConfigurations.OnExecutorCondition.ExecutorBeanCondition @ConditionalOnMissingBean (types: java.util.concurrent.Executor; SearchStrategy: all) did not find any beans (TaskExecutorConfigurations.OnExecutorCondition)
+
+   TaskExecutorConfigurations.TaskExecutorConfiguration#applicationTaskExecutor matched:
+      - @ConditionalOnThreading found PLATFORM (OnThreadingCondition)
+
+   TaskExecutorConfigurations.ThreadPoolTaskExecutorBuilderConfiguration#threadPoolTaskExecutorBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.task.ThreadPoolTaskExecutorBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TaskSchedulingAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler' (OnClassCondition)
+
+   TaskSchedulingConfigurations.SimpleAsyncTaskSchedulerBuilderConfiguration#simpleAsyncTaskSchedulerBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.task.SimpleAsyncTaskSchedulerBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+      - @ConditionalOnThreading found PLATFORM (OnThreadingCondition)
+
+   TaskSchedulingConfigurations.ThreadPoolTaskSchedulerBuilderConfiguration#threadPoolTaskSchedulerBuilder matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.task.ThreadPoolTaskSchedulerBuilder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TomcatServletWebServerAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'jakarta.servlet.ServletRequest', 'org.apache.catalina.startup.Tomcat', 'org.apache.coyote.UpgradeProtocol', 'org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+
+   TomcatServletWebServerAutoConfiguration#tomcatServletWebServerFactory matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.web.server.servlet.ServletWebServerFactory; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   TomcatWebServerConfiguration matched:
+      - @ConditionalOnWarDeployment the application is not deployed as a WAR file. (OnWarDeploymentCondition)
+
+   TomcatWebServerConfiguration.TomcatWebSocketConfiguration matched:
+      - @ConditionalOnClass found required class 'org.apache.tomcat.websocket.server.WsSci' (OnClassCondition)
+
+   TransactionAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.transaction.PlatformTransactionManager' (OnClassCondition)
+
+   TransactionAutoConfiguration.EnableTransactionManagementConfiguration matched:
+      - @ConditionalOnBean (types: org.springframework.transaction.TransactionManager; SearchStrategy: all) found bean 'transactionManager'; @ConditionalOnMissingBean (types: org.springframework.transaction.annotation.AbstractTransactionManagementConfiguration; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TransactionAutoConfiguration.EnableTransactionManagementConfiguration.CglibAutoProxyConfiguration matched:
+      - @ConditionalOnBooleanProperty (spring.aop.proxy-target-class=true) matched (OnPropertyCondition)
+
+   TransactionAutoConfiguration.TransactionTemplateConfiguration matched:
+      - @ConditionalOnSingleCandidate (types: org.springframework.transaction.PlatformTransactionManager; SearchStrategy: all) found a single bean 'transactionManager' (OnBeanCondition)
+
+   TransactionAutoConfiguration.TransactionTemplateConfiguration#transactionTemplate matched:
+      - @ConditionalOnMissingBean (types: org.springframework.transaction.support.TransactionOperations; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TransactionManagerCustomizationAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.transaction.PlatformTransactionManager' (OnClassCondition)
+
+   TransactionManagerCustomizationAutoConfiguration#platformTransactionManagerCustomizers matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.transaction.autoconfigure.TransactionManagerCustomizers; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration matched:
+      - @ConditionalOnClass found required classes 'jakarta.servlet.Servlet', 'org.springframework.web.servlet.DispatcherServlet', 'org.springframework.web.servlet.config.annotation.WebMvcConfigurer' (OnClassCondition)
+      - found 'session' scope (OnWebApplicationCondition)
+      - @ConditionalOnMissingBean (types: org.springframework.web.servlet.config.annotation.WebMvcConfigurationSupport; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration#formContentFilter matched:
+      - @ConditionalOnBooleanProperty (spring.mvc.formcontent.filter.enabled=true) matched (OnPropertyCondition)
+      - @ConditionalOnMissingBean (types: org.springframework.web.filter.FormContentFilter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.EnableWebMvcConfiguration#flashMapManager matched:
+      - @ConditionalOnMissingBean (names: flashMapManager; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.EnableWebMvcConfiguration#localeResolver matched:
+      - @ConditionalOnMissingBean (names: localeResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.EnableWebMvcConfiguration#viewNameTranslator matched:
+      - @ConditionalOnMissingBean (names: viewNameTranslator; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.WebMvcAutoConfigurationAdapter#defaultViewResolver matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.servlet.view.InternalResourceViewResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.WebMvcAutoConfigurationAdapter#requestContextFilter matched:
+      - @ConditionalOnMissingBean (types: org.springframework.web.context.request.RequestContextListener,org.springframework.web.filter.RequestContextFilter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   WebMvcAutoConfiguration.WebMvcAutoConfigurationAdapter#viewResolver matched:
+      - @ConditionalOnBean (types: org.springframework.web.servlet.ViewResolver; SearchStrategy: all) found beans 'defaultViewResolver', 'beanNameViewResolver', 'mvcViewResolver'; @ConditionalOnMissingBean (names: viewResolver types: org.springframework.web.servlet.view.ContentNegotiatingViewResolver; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+   AopAutoConfiguration.AspectJAutoProxyingConfiguration.JdkDynamicAutoProxyConfiguration:
+      Did not match:
+         - @ConditionalOnBooleanProperty (spring.aop.proxy-target-class=false) did not find property 'spring.aop.proxy-target-class' (OnPropertyCondition)
+
+   AopAutoConfiguration.ClassProxyingConfiguration:
+      Did not match:
+         - @ConditionalOnMissingClass found unwanted class 'org.aspectj.weaver.Advice' (OnClassCondition)
+
+   DataJpaRepositoriesAutoConfiguration#entityManagerFactoryBootstrapExecutorCustomizer:
+      Did not match:
+         - AnyNestedCondition 0 matched 2 did not; NestedCondition on DataJpaRepositoriesAutoConfiguration.BootstrapExecutorCondition.LazyBootstrapMode @ConditionalOnProperty (spring.data.jpa.repositories.bootstrap-mode=lazy) did not find property 'spring.data.jpa.repositories.bootstrap-mode'; NestedCondition on DataJpaRepositoriesAutoConfiguration.BootstrapExecutorCondition.DeferredBootstrapMode @ConditionalOnProperty (spring.data.jpa.repositories.bootstrap-mode=deferred) did not find property 'spring.data.jpa.repositories.bootstrap-mode' (DataJpaRepositoriesAutoConfiguration.BootstrapExecutorCondition)
+
+   DataRepositoryMetricsAutoConfiguration:
+      Did not match:
+         - @ConditionalOnBean did not find required type 'io.micrometer.core.instrument.MeterRegistry' (OnBeanCondition)
+
+   DataSourceAutoConfiguration.EmbeddedDatabaseConfiguration:
+      Did not match:
+         - EmbeddedDataSource spring.datasource.url is set (DataSourceAutoConfiguration.EmbeddedDatabaseCondition)
+
+   DataSourceCheckpointRestoreConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.crac.Resource' (OnClassCondition)
+
+   DataSourceConfiguration.Dbcp2:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.apache.commons.dbcp2.BasicDataSource' (OnClassCondition)
+
+   DataSourceConfiguration.Generic:
+      Did not match:
+         - @ConditionalOnProperty (spring.datasource.type) did not find property 'spring.datasource.type' (OnPropertyCondition)
+
+   DataSourceConfiguration.OracleUcp:
+      Did not match:
+         - @ConditionalOnClass did not find required classes 'oracle.ucp.jdbc.PoolDataSourceImpl', 'oracle.jdbc.OracleConnection' (OnClassCondition)
+
+   DataSourceConfiguration.Tomcat:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.apache.tomcat.jdbc.pool.DataSource' (OnClassCondition)
+
+   DataSourceHealthContributorAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.boot.health.autoconfigure.contributor.ConditionalOnEnabledHealthIndicator' (OnClassCondition)
+
+   DataSourceJmxConfiguration:
+      Did not match:
+         - @ConditionalOnBooleanProperty (spring.jmx.enabled=true) did not find property 'spring.jmx.enabled' (OnPropertyCondition)
+
+   DataSourcePoolMetadataProvidersConfiguration.CommonsDbcp2PoolDataSourceMetadataProviderConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.apache.commons.dbcp2.BasicDataSource' (OnClassCondition)
+
+   DataSourcePoolMetadataProvidersConfiguration.OracleUcpPoolDataSourceMetadataProviderConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required classes 'oracle.ucp.jdbc.PoolDataSource', 'oracle.jdbc.OracleConnection' (OnClassCondition)
+
+   DataSourcePoolMetadataProvidersConfiguration.TomcatDataSourcePoolMetadataProviderConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.apache.tomcat.jdbc.pool.DataSource' (OnClassCondition)
+
+   DataSourcePoolMetricsAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'io.micrometer.core.instrument.MeterRegistry' (OnClassCondition)
+
+   DataSourceTransactionManagerAutoConfiguration.JdbcTransactionManagerConfiguration#transactionManager:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.transaction.TransactionManager; SearchStrategy: all) found beans of type 'org.springframework.transaction.TransactionManager' transactionManager (OnBeanCondition)
+
+   DispatcherServletAutoConfiguration.DispatcherServletConfiguration#multipartResolver:
+      Did not match:
+         - @ConditionalOnBean (types: org.springframework.web.multipart.MultipartResolver; SearchStrategy: all) did not find any beans of type org.springframework.web.multipart.MultipartResolver (OnBeanCondition)
+
+   GsonHttpMessageConvertersConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.google.gson.Gson' (OnClassCondition)
+
+   HibernateMetricsAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'io.micrometer.core.instrument.MeterRegistry' (OnClassCondition)
+
+   Jackson2HttpMessageConvertersConfiguration.MappingJackson2HttpMessageConverterConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.fasterxml.jackson.databind.ObjectMapper' (OnClassCondition)
+
+   Jackson2HttpMessageConvertersConfiguration.MappingJackson2XmlHttpMessageConverterConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'com.fasterxml.jackson.dataformat.xml.XmlMapper' (OnClassCondition)
+
+   JacksonAutoConfiguration.CborConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'tools.jackson.dataformat.cbor.CBORMapper' (OnClassCondition)
+
+   JacksonAutoConfiguration.XmlConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'tools.jackson.dataformat.xml.XmlMapper' (OnClassCondition)
+
+   JacksonHttpMessageConvertersConfiguration.JacksonXmlHttpMessageConverterConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'tools.jackson.dataformat.xml.XmlMapper' (OnClassCondition)
+
+   JmxAutoConfiguration:
+      Did not match:
+         - @ConditionalOnBooleanProperty (spring.jmx.enabled=true) did not find property 'spring.jmx.enabled' (OnPropertyCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.jmx.export.MBeanExporter' (OnClassCondition)
+
+   JndiDataSourceAutoConfiguration:
+      Did not match:
+         - @ConditionalOnProperty (spring.datasource.jndi-name) did not find property 'spring.datasource.jndi-name' (OnPropertyCondition)
+      Matched:
+         - @ConditionalOnClass found required classes 'javax.sql.DataSource', 'org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType' (OnClassCondition)
+
+   JndiJtaConfiguration:
+      Did not match:
+         - @ConditionalOnJndi JNDI environment is not available (OnJndiCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.transaction.jta.JtaTransactionManager' (OnClassCondition)
+
+   JpaBaseConfiguration.JpaWebConfiguration:
+      Did not match:
+         - @ConditionalOnBooleanProperty (spring.jpa.open-in-view=true) found different value in property 'spring.jpa.open-in-view' (OnPropertyCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.web.servlet.config.annotation.WebMvcConfigurer' (OnClassCondition)
+         - found 'session' scope (OnWebApplicationCondition)
+
+   JsonbHttpMessageConvertersConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'jakarta.json.bind.Jsonb' (OnClassCondition)
+
+   KotlinSerializationHttpMessageConvertersConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required classes 'kotlinx.serialization.Serializable', 'kotlinx.serialization.json.Json' (OnClassCondition)
+
+   MessageSourceAutoConfiguration:
+      Did not match:
+         - ResourceBundle did not find bundle with basename messages (MessageSourceAutoConfiguration.ResourceBundleCondition)
+
+   ProjectInfoAutoConfiguration#buildProperties:
+      Did not match:
+         - @ConditionalOnResource did not find resource '${spring.info.build.location:classpath:META-INF/build-info.properties}' (OnResourceCondition)
+
+   ProjectInfoAutoConfiguration#gitProperties:
+      Did not match:
+         - GitResource did not find git info at classpath:git.properties (ProjectInfoAutoConfiguration.GitResourceAvailableCondition)
+
+   ServletHttpExchangesAutoConfiguration:
+      Did not match:
+         - @ConditionalOnBean did not find required type 'org.springframework.boot.actuate.web.exchanges.HttpExchangeRepository' (OnBeanCondition)
+
+   ServletManagementContextAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.boot.actuate.autoconfigure.endpoint.web.WebEndpointProperties' (OnClassCondition)
+
+   ServletMappingsAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.boot.actuate.autoconfigure.endpoint.condition.ConditionalOnAvailableEndpoint' (OnClassCondition)
+
+   ServletWebServerConfiguration#forwardedHeaderFilter:
+      Did not match:
+         - @ConditionalOnProperty (server.forward-headers-strategy=framework) did not find property 'server.forward-headers-strategy' (OnPropertyCondition)
+
+   SpringApplicationAdminJmxAutoConfiguration:
+      Did not match:
+         - @ConditionalOnBooleanProperty (spring.application.admin.enabled=true) did not find property 'spring.application.admin.enabled' (OnPropertyCondition)
+
+   TaskExecutorConfigurations.AsyncConfigurerWrapperConfiguration:
+      Did not match:
+         - @ConditionalOnBean (types: org.springframework.scheduling.annotation.AsyncConfigurer; SearchStrategy: all) did not find any beans of type org.springframework.scheduling.annotation.AsyncConfigurer (OnBeanCondition)
+
+   TaskExecutorConfigurations.SimpleAsyncTaskExecutorBuilderConfiguration#simpleAsyncTaskExecutorBuilderVirtualThreads:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.boot.task.SimpleAsyncTaskExecutorBuilder; SearchStrategy: all) found beans of type 'org.springframework.boot.task.SimpleAsyncTaskExecutorBuilder' simpleAsyncTaskExecutorBuilder (OnBeanCondition)
+
+   TaskExecutorConfigurations.TaskExecutorConfiguration#applicationTaskExecutorVirtualThreads:
+      Did not match:
+         - @ConditionalOnThreading did not find VIRTUAL (OnThreadingCondition)
+
+   TaskSchedulingAutoConfiguration#scheduledBeanLazyInitializationExcludeFilter:
+      Did not match:
+         - @ConditionalOnBean (names: org.springframework.scheduling.config.internalScheduledAnnotationProcessor; SearchStrategy: all) did not find any beans named org.springframework.scheduling.config.internalScheduledAnnotationProcessor (OnBeanCondition)
+
+   TaskSchedulingConfigurations.SimpleAsyncTaskSchedulerBuilderConfiguration#simpleAsyncTaskSchedulerBuilderVirtualThreads:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.boot.task.SimpleAsyncTaskSchedulerBuilder; SearchStrategy: all) found beans of type 'org.springframework.boot.task.SimpleAsyncTaskSchedulerBuilder' simpleAsyncTaskSchedulerBuilder (OnBeanCondition)
+
+   TaskSchedulingConfigurations.TaskSchedulerConfiguration:
+      Did not match:
+         - @ConditionalOnBean (names: org.springframework.scheduling.config.internalScheduledAnnotationProcessor; SearchStrategy: all) did not find any beans named org.springframework.scheduling.config.internalScheduledAnnotationProcessor (OnBeanCondition)
+
+   TomcatMetricsAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'io.micrometer.core.instrument.binder.tomcat.TomcatMetrics' (OnClassCondition)
+
+   TomcatReactiveManagementContextAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.boot.actuate.autoconfigure.web.server.ManagementContextFactory' (OnClassCondition)
+
+   TomcatReactiveWebServerAutoConfiguration:
+      Did not match:
+         - @ConditionalOnWebApplication did not find reactive web application classes (OnWebApplicationCondition)
+
+   TomcatServletManagementContextAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.boot.actuate.autoconfigure.web.server.ManagementContextFactory' (OnClassCondition)
+
+   TomcatServletWebServerAutoConfiguration#tomcatForwardedHeaderFilterCustomizer:
+      Did not match:
+         - @ConditionalOnProperty (server.forward-headers-strategy=framework) did not find property 'server.forward-headers-strategy' (OnPropertyCondition)
+
+   TomcatWebServerConfiguration#tomcatVirtualThreadsProtocolHandlerCustomizer:
+      Did not match:
+         - @ConditionalOnThreading did not find VIRTUAL (OnThreadingCondition)
+
+   TransactionAutoConfiguration#transactionalOperator:
+      Did not match:
+         - @ConditionalOnSingleCandidate (types: org.springframework.transaction.ReactiveTransactionManager; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   TransactionAutoConfiguration.AspectJTransactionManagementConfiguration:
+      Did not match:
+         - @ConditionalOnBean (types: org.springframework.transaction.aspectj.AbstractTransactionAspect; SearchStrategy: all) did not find any beans of type org.springframework.transaction.aspectj.AbstractTransactionAspect (OnBeanCondition)
+
+   TransactionAutoConfiguration.EnableTransactionManagementConfiguration.JdkDynamicAutoProxyConfiguration:
+      Did not match:
+         - @ConditionalOnBooleanProperty (spring.aop.proxy-target-class=false) did not find property 'spring.aop.proxy-target-class' (OnPropertyCondition)
+
+   WebMvcAutoConfiguration#hiddenHttpMethodFilter:
+      Did not match:
+         - @ConditionalOnBooleanProperty (spring.mvc.hiddenmethod.filter.enabled=true) did not find property 'spring.mvc.hiddenmethod.filter.enabled' (OnPropertyCondition)
+
+   WebMvcAutoConfiguration.ProblemDetailsErrorHandlingConfiguration:
+      Did not match:
+         - @ConditionalOnBooleanProperty (spring.mvc.problemdetails.enabled=true) did not find property 'spring.mvc.problemdetails.enabled' (OnPropertyCondition)
+
+   WebMvcAutoConfiguration.ResourceChainCustomizerConfiguration:
+      Did not match:
+         - @ConditionalOnEnabledResourceChain did not find class org.webjars.WebJarVersionLocator (OnEnabledResourceChainCondition)
+
+   WebMvcAutoConfiguration.WebMvcAutoConfigurationAdapter#beanNameViewResolver:
+      Did not match:
+         - @ConditionalOnMissingBean (types: org.springframework.web.servlet.view.BeanNameViewResolver; SearchStrategy: all) found beans of type 'org.springframework.web.servlet.view.BeanNameViewResolver' beanNameViewResolver (OnBeanCondition)
+
+   WebMvcHealthEndpointExtensionAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.boot.health.actuate.endpoint.HealthEndpoint' (OnClassCondition)
+
+   WebMvcMappingsAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.boot.actuate.autoconfigure.endpoint.condition.ConditionalOnAvailableEndpoint' (OnClassCondition)
+
+   WebMvcObservationAutoConfiguration:
+      Did not match:
+         - @ConditionalOnClass did not find required class 'org.springframework.boot.micrometer.observation.autoconfigure.ObservationProperties' (OnClassCondition)
+
+   XADataSourceAutoConfiguration:
+      Did not match:
+         - @ConditionalOnBean (types: org.springframework.boot.jdbc.XADataSourceWrapper; SearchStrategy: all) did not find any beans of type org.springframework.boot.jdbc.XADataSourceWrapper (OnBeanCondition)
+      Matched:
+         - @ConditionalOnClass found required classes 'javax.sql.DataSource', 'jakarta.transaction.TransactionManager', 'org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType' (OnClassCondition)
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    org.springframework.boot.autoconfigure.context.ConfigurationPropertiesAutoConfiguration
+
+    org.springframework.boot.autoconfigure.ssl.SslAutoConfiguration
+
+    org.springframework.boot.autoconfigure.context.LifecycleAutoConfiguration
+
+    org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration
+
+    org.springframework.boot.autoconfigure.availability.ApplicationAvailabilityAutoConfiguration
+
+    org.springframework.boot.autoconfigure.info.ProjectInfoAutoConfiguration
+
+
+
+2026-05-05T11:34:07.258+05:00  INFO 30396 --- [trends] [           main] com.global.trends.TrendsApplication      : Started TrendsApplication in 2.523 seconds (process running for 2.74)
+2026-05-05T11:34:07.258+05:00 DEBUG 30396 --- [trends] [           main] o.s.b.a.ApplicationAvailabilityBean      : Application availability state LivenessState changed to CORRECT
+2026-05-05T11:34:07.259+05:00 DEBUG 30396 --- [trends] [           main] o.s.b.a.ApplicationAvailabilityBean      : Application availability state ReadinessState changed to ACCEPTING_TRAFFIC
+2026-05-05T11:34:33.265+05:00  INFO 30396 --- [trends] [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-05T11:34:33.269+05:00  INFO 30396 --- [trends] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-05T11:34:33.269+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Detected StandardServletMultipartResolver
+2026-05-05T11:34:33.269+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Detected AcceptHeaderLocaleResolver
+2026-05-05T11:34:33.270+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@648f48d3
+2026-05-05T11:34:33.271+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.support.SessionFlashMapManager@6fc3f1a7
+2026-05-05T11:34:33.271+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+2026-05-05T11:34:33.271+05:00  INFO 30396 --- [trends] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-05-05T11:34:33.276+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : POST "/api/auth/login", parameters={}
+2026-05-05T11:34:33.281+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.global.trends.auth.AuthController#login(LoginRequest)
+2026-05-05T11:34:33.327+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [LoginRequest[email=smoke404869607@example.com, password=password]]
+2026-05-05T11:34:33.548+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] org.hibernate.SQL                        : select uae1_0.id,uae1_0.active,uae1_0.created_at,uae1_0.email,uae1_0.name,uae1_0.password_hash,uae1_0.role from user_accounts uae1_0 where upper(uae1_0.email)=upper(?)
+2026-05-05T11:34:33.579+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] org.hibernate.SQL                        : insert into auth_tokens (created_at,expires_at,token,user_id) values (?,?,?,?)
+2026-05-05T11:34:33.594+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-05-05T11:34:33.598+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] m.m.a.RequestResponseBodyMethodProcessor : Writing [AuthResponse[token=24bfb925aa374cdd892864de1f4b317c470d65fd18d246cdbd5b8f09f69b93de, user=UserProfil (truncated)...]
+2026-05-05T11:34:33.613+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-05-05T11:34:33.636+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] o.s.web.servlet.DispatcherServlet        : GET "/api/admin/users", parameters={}
+2026-05-05T11:34:33.637+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.global.trends.admin.AdminController#users(String)
+2026-05-05T11:34:33.658+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] org.hibernate.SQL                        : select ate1_0.id,ate1_0.created_at,ate1_0.expires_at,ate1_0.token,ate1_0.user_id from auth_tokens ate1_0 where ate1_0.token=?
+2026-05-05T11:34:33.665+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] org.hibernate.SQL                        : select uae1_0.id,uae1_0.active,uae1_0.created_at,uae1_0.email,uae1_0.name,uae1_0.password_hash,uae1_0.role from user_accounts uae1_0 where uae1_0.id=?
+2026-05-05T11:34:33.673+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] org.hibernate.SQL                        : select uae1_0.id,uae1_0.active,uae1_0.created_at,uae1_0.email,uae1_0.name,uae1_0.password_hash,uae1_0.role from user_accounts uae1_0
+2026-05-05T11:34:33.675+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-05-05T11:34:33.676+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] m.m.a.RequestResponseBodyMethodProcessor : Writing [UsersResponse[users=[UserProfile[id=1, name=Smoke Admin, email=smoke404869607@example.com, role=ADMI (truncated)...]
+2026-05-05T11:34:33.680+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-05-05T11:34:33.701+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] o.s.web.servlet.DispatcherServlet        : DELETE "/api/admin/users/1", parameters={}
+2026-05-05T11:34:33.701+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.global.trends.admin.AdminController#deleteUser(String, Long)
+2026-05-05T11:34:33.704+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] org.hibernate.SQL                        : select ate1_0.id,ate1_0.created_at,ate1_0.expires_at,ate1_0.token,ate1_0.user_id from auth_tokens ate1_0 where ate1_0.token=?
+2026-05-05T11:34:33.705+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] org.hibernate.SQL                        : select uae1_0.id,uae1_0.active,uae1_0.created_at,uae1_0.email,uae1_0.name,uae1_0.password_hash,uae1_0.role from user_accounts uae1_0 where uae1_0.id=?
+2026-05-05T11:34:33.712+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] org.hibernate.SQL                        : select count(*) from user_accounts uae1_0 where uae1_0.id=?
+2026-05-05T11:34:33.715+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] org.hibernate.SQL                        : select ate1_0.id,ate1_0.created_at,ate1_0.expires_at,ate1_0.token,ate1_0.user_id from auth_tokens ate1_0 where ate1_0.user_id=?
+2026-05-05T11:34:33.721+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] org.hibernate.SQL                        : delete from auth_tokens where id=?
+2026-05-05T11:34:33.723+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] org.hibernate.SQL                        : delete from auth_tokens where id=?
+2026-05-05T11:34:33.724+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] org.hibernate.SQL                        : delete from auth_tokens where id=?
+2026-05-05T11:34:33.724+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] org.hibernate.SQL                        : delete from user_accounts where id=?
+2026-05-05T11:34:33.725+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-05-05T11:34:33.726+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Nothing to write: null body
+2026-05-05T11:34:33.726+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-05-05T11:34:44.574+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] o.s.web.servlet.DispatcherServlet        : POST "/api/auth/register", parameters={}
+2026-05-05T11:34:44.574+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.global.trends.auth.AuthController#register(RegisterRequest)
+2026-05-05T11:34:44.576+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [RegisterRequest[name=Codex Smoke, email=codex-smoke-620741095@example.com, password=password]]
+2026-05-05T11:34:44.581+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] org.hibernate.SQL                        : select uae1_0.id from user_accounts uae1_0 where upper(uae1_0.email)=upper(?) fetch first ? rows only
+2026-05-05T11:34:44.582+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] org.hibernate.SQL                        : select count(*) from user_accounts uae1_0
+2026-05-05T11:34:44.583+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] org.hibernate.SQL                        : insert into user_accounts (active,created_at,email,name,password_hash,role) values (?,?,?,?,?,?)
+2026-05-05T11:34:44.585+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] org.hibernate.SQL                        : insert into auth_tokens (created_at,expires_at,token,user_id) values (?,?,?,?)
+2026-05-05T11:34:44.586+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-05-05T11:34:44.586+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] m.m.a.RequestResponseBodyMethodProcessor : Writing [AuthResponse[token=9db3d64037644579b518f0c6a37315b3f9720625e03349d49dae6b512a8b193f, user=UserProfil (truncated)...]
+2026-05-05T11:34:44.586+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-05-05T11:34:44.591+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] o.s.web.servlet.DispatcherServlet        : GET "/api/admin/summary", parameters={}
+2026-05-05T11:34:44.591+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.global.trends.admin.AdminController#summary(String)
+2026-05-05T11:34:44.592+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : select ate1_0.id,ate1_0.created_at,ate1_0.expires_at,ate1_0.token,ate1_0.user_id from auth_tokens ate1_0 where ate1_0.token=?
+2026-05-05T11:34:44.593+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : select uae1_0.id,uae1_0.active,uae1_0.created_at,uae1_0.email,uae1_0.name,uae1_0.password_hash,uae1_0.role from user_accounts uae1_0 where uae1_0.id=?
+2026-05-05T11:34:44.594+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : select ase1_0.setting_key,ase1_0.description,ase1_0.type,ase1_0.setting_value from app_settings ase1_0 where ase1_0.setting_key=?
+2026-05-05T11:34:44.595+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : select ase1_0.setting_key,ase1_0.description,ase1_0.type,ase1_0.setting_value from app_settings ase1_0 where ase1_0.setting_key=?
+2026-05-05T11:34:44.596+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : select ase1_0.setting_key,ase1_0.description,ase1_0.type,ase1_0.setting_value from app_settings ase1_0 where ase1_0.setting_key=?
+2026-05-05T11:34:44.597+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : select ase1_0.setting_key,ase1_0.description,ase1_0.type,ase1_0.setting_value from app_settings ase1_0 where ase1_0.setting_key=?
+2026-05-05T11:34:44.598+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : select ase1_0.setting_key,ase1_0.description,ase1_0.type,ase1_0.setting_value from app_settings ase1_0 where ase1_0.setting_key=?
+2026-05-05T11:34:44.598+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : select ase1_0.setting_key,ase1_0.description,ase1_0.type,ase1_0.setting_value from app_settings ase1_0 where ase1_0.setting_key=?
+2026-05-05T11:34:44.599+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : select ase1_0.setting_key,ase1_0.description,ase1_0.type,ase1_0.setting_value from app_settings ase1_0 where ase1_0.setting_key=?
+2026-05-05T11:34:44.600+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : select count(*) from user_accounts uae1_0
+2026-05-05T11:34:44.601+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : select count(*) from trend_snapshots tse1_0
+2026-05-05T11:34:44.603+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : select count(*) from live_articles lae1_0
+2026-05-05T11:34:44.605+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : select count(*) from app_settings ase1_0
+2026-05-05T11:34:44.606+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-05-05T11:34:44.608+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] m.m.a.RequestResponseBodyMethodProcessor : Writing [AdminSummary[users=1, snapshots=3, liveArticles=24, settings=7, systemMode=research]]
+2026-05-05T11:34:44.609+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-05-05T11:34:44.612+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-5] o.s.web.servlet.DispatcherServlet        : DELETE "/api/admin/users/2", parameters={}
+2026-05-05T11:34:44.613+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-5] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.global.trends.admin.AdminController#deleteUser(String, Long)
+2026-05-05T11:34:44.613+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-5] org.hibernate.SQL                        : select ate1_0.id,ate1_0.created_at,ate1_0.expires_at,ate1_0.token,ate1_0.user_id from auth_tokens ate1_0 where ate1_0.token=?
+2026-05-05T11:34:44.614+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-5] org.hibernate.SQL                        : select uae1_0.id,uae1_0.active,uae1_0.created_at,uae1_0.email,uae1_0.name,uae1_0.password_hash,uae1_0.role from user_accounts uae1_0 where uae1_0.id=?
+2026-05-05T11:34:44.616+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-5] org.hibernate.SQL                        : select count(*) from user_accounts uae1_0 where uae1_0.id=?
+2026-05-05T11:34:44.616+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-5] org.hibernate.SQL                        : select ate1_0.id,ate1_0.created_at,ate1_0.expires_at,ate1_0.token,ate1_0.user_id from auth_tokens ate1_0 where ate1_0.user_id=?
+2026-05-05T11:34:44.617+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-5] org.hibernate.SQL                        : delete from auth_tokens where id=?
+2026-05-05T11:34:44.617+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-5] org.hibernate.SQL                        : delete from user_accounts where id=?
+2026-05-05T11:34:44.618+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-5] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-05-05T11:34:44.618+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-5] m.m.a.RequestResponseBodyMethodProcessor : Nothing to write: null body
+2026-05-05T11:34:44.618+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-5] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-05-05T11:34:52.556+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] o.s.web.servlet.DispatcherServlet        : GET "/api/trends/dashboard?region=Global&category=all&window=24h&platform=all", parameters={masked}
+2026-05-05T11:34:52.557+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.global.trends.api.TrendController#dashboard(String, String, String, String)
+2026-05-05T11:34:57.997+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] org.hibernate.SQL                        : insert into trend_snapshots (category,generated_at,live_status,payload_json,platform,region,time_window) values (?,?,?,?,?,?,?)
+2026-05-05T11:34:58.009+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T11:34:58.010+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T11:34:58.011+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T11:34:58.011+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T11:34:58.012+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T11:34:58.013+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T11:34:58.014+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T11:34:58.015+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T11:34:58.016+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-05-05T11:34:58.024+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] m.m.a.RequestResponseBodyMethodProcessor : Writing [DashboardResponse[generatedAt=2026-05-05T06:34:57.984737600Z, liveStatus=live-hackernews-backup, fil (truncated)...]
+2026-05-05T11:34:58.025+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-05-05T13:06:24.836+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] o.s.web.servlet.DispatcherServlet        : POST "/api/auth/login", parameters={}
+2026-05-05T13:06:24.836+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.global.trends.auth.AuthController#login(LoginRequest)
+2026-05-05T13:06:24.841+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [LoginRequest[email=, password=]]
+2026-05-05T13:06:24.843+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] org.hibernate.SQL                        : select uae1_0.id,uae1_0.active,uae1_0.created_at,uae1_0.email,uae1_0.name,uae1_0.password_hash,uae1_0.role from user_accounts uae1_0 where upper(uae1_0.email)=upper(?)
+2026-05-05T13:06:24.852+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] .w.s.m.a.ResponseStatusExceptionResolver : Resolved [org.springframework.web.server.ResponseStatusException: 401 UNAUTHORIZED "Invalid email or password"]
+2026-05-05T13:06:24.854+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 401 UNAUTHORIZED
+2026-05-05T13:06:24.860+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/error", parameters={}
+2026-05-05T13:06:24.861+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.webmvc.autoconfigure.error.BasicErrorController#error(HttpServletRequest)
+2026-05-05T13:06:24.862+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] o.s.web.cors.DefaultCorsProcessor        : Skip: no CORS configuration has been provided
+2026-05-05T13:06:24.866+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-05-05T13:06:24.866+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Tue May 05 13:06:24 QYZT 2026, status=401, error=Unauthorized, path=/api/auth/login}]
+2026-05-05T13:06:24.871+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-2] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 401
+2026-05-05T13:06:33.571+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] o.s.web.servlet.DispatcherServlet        : GET "/api/trends/dashboard?region=Global&category=all&window=24h&platform=all", parameters={masked}
+2026-05-05T13:06:33.572+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.global.trends.api.TrendController#dashboard(String, String, String, String)
+2026-05-05T13:06:53.582+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-7] o.s.web.servlet.DispatcherServlet        : GET "/api/trends/dashboard?region=Global&category=all&window=24h&platform=all", parameters={masked}
+2026-05-05T13:06:53.585+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-7] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.global.trends.api.TrendController#dashboard(String, String, String, String)
+2026-05-05T13:06:57.686+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] org.hibernate.SQL                        : insert into trend_snapshots (category,generated_at,live_status,payload_json,platform,region,time_window) values (?,?,?,?,?,?,?)
+2026-05-05T13:06:57.694+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-05-05T13:06:57.694+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Writing [DashboardResponse[generatedAt=2026-05-05T08:06:57.685256300Z, liveStatus=fallback-demo-data, filters (truncated)...]
+2026-05-05T13:06:57.695+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-3] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-05-05T13:06:58.719+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-7] org.hibernate.SQL                        : insert into trend_snapshots (category,generated_at,live_status,payload_json,platform,region,time_window) values (?,?,?,?,?,?,?)
+2026-05-05T13:06:58.722+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-7] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:06:58.724+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-7] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:06:58.725+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-7] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:06:58.726+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-7] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:06:58.726+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-7] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:06:58.729+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-7] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:06:58.730+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-7] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:06:58.731+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-7] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:06:58.732+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-7] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-05-05T13:06:58.734+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-7] m.m.a.RequestResponseBodyMethodProcessor : Writing [DashboardResponse[generatedAt=2026-05-05T08:06:58.718537800Z, liveStatus=live-hackernews-backup, fil (truncated)...]
+2026-05-05T13:06:58.735+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-7] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-05-05T13:07:20.633+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] o.s.web.servlet.DispatcherServlet        : GET "/api/trends/dashboard?region=Global&category=climate&window=24h&platform=all", parameters={masked}
+2026-05-05T13:07:20.634+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.global.trends.api.TrendController#dashboard(String, String, String, String)
+2026-05-05T13:07:22.187+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] o.s.web.servlet.DispatcherServlet        : GET "/api/trends/dashboard?region=Astana&category=climate&window=24h&platform=all", parameters={masked}
+2026-05-05T13:07:22.189+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.global.trends.api.TrendController#dashboard(String, String, String, String)
+2026-05-05T13:07:25.183+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] org.hibernate.SQL                        : insert into trend_snapshots (category,generated_at,live_status,payload_json,platform,region,time_window) values (?,?,?,?,?,?,?)
+2026-05-05T13:07:25.188+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:07:25.189+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:07:25.190+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:07:25.191+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:07:25.191+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:07:25.191+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:07:25.192+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:07:25.193+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:07:25.194+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-05-05T13:07:25.195+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] m.m.a.RequestResponseBodyMethodProcessor : Writing [DashboardResponse[generatedAt=2026-05-05T08:07:25.181093200Z, liveStatus=live-hackernews-backup, fil (truncated)...]
+2026-05-05T13:07:25.197+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-8] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-05-05T13:07:26.488+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : insert into trend_snapshots (category,generated_at,live_status,payload_json,platform,region,time_window) values (?,?,?,?,?,?,?)
+2026-05-05T13:07:26.495+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:07:26.495+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:07:26.496+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:07:26.497+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:07:26.499+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:07:26.499+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:07:26.500+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:07:26.501+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] org.hibernate.SQL                        : insert into live_articles (domain,seen_at,snapshot_id,source_country,title,url) values (?,?,?,?,?,?)
+2026-05-05T13:07:26.502+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+2026-05-05T13:07:26.502+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] m.m.a.RequestResponseBodyMethodProcessor : Writing [DashboardResponse[generatedAt=2026-05-05T08:07:26.486823700Z, liveStatus=live-hackernews-backup, fil (truncated)...]
+2026-05-05T13:07:26.503+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-6] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-05-05T15:16:41.653+05:00  WARN 30396 --- [trends] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=6m31s968ms819µs300ns).
+2026-05-05T15:43:22.141+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] o.s.web.servlet.DispatcherServlet        : GET "/auth/callback", parameters={}
+2026-05-05T15:43:22.212+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2026-05-05T15:43:22.234+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found for path [auth/callback]
+2026-05-05T15:43:22.252+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource auth/callback for request '/auth/callback'.]
+2026-05-05T15:43:22.254+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2026-05-05T15:43:22.257+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/error", parameters={}
+2026-05-05T15:43:22.260+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.webmvc.autoconfigure.error.BasicErrorController#errorHtml(HttpServletRequest, HttpServletResponse)
+2026-05-05T15:43:22.335+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] o.s.w.s.v.ContentNegotiatingViewResolver : Selected 'text/html' given [text/html, text/html;q=0.8]
+2026-05-05T15:43:22.353+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-9] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2026-05-05T15:43:22.428+05:00 DEBUG 30396 --- [trends] [io-8081-exec-10] o.s.web.servlet.DispatcherServlet        : GET "/favicon.ico", parameters={}
+2026-05-05T15:43:22.429+05:00 DEBUG 30396 --- [trends] [io-8081-exec-10] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2026-05-05T15:43:22.431+05:00 DEBUG 30396 --- [trends] [io-8081-exec-10] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found for path [favicon.ico]
+2026-05-05T15:43:22.431+05:00 DEBUG 30396 --- [trends] [io-8081-exec-10] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource favicon.ico for request '/favicon.ico'.]
+2026-05-05T15:43:22.432+05:00 DEBUG 30396 --- [trends] [io-8081-exec-10] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2026-05-05T15:43:22.432+05:00 DEBUG 30396 --- [trends] [io-8081-exec-10] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/error", parameters={}
+2026-05-05T15:43:22.433+05:00 DEBUG 30396 --- [trends] [io-8081-exec-10] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.webmvc.autoconfigure.error.BasicErrorController#error(HttpServletRequest)
+2026-05-05T15:43:22.438+05:00 DEBUG 30396 --- [trends] [io-8081-exec-10] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json;q=0.8', given [image/avif, image/webp, image/apng, image/svg+xml, image/*, */*;q=0.8] and supported [application/json, application/*+json]
+2026-05-05T15:43:22.439+05:00 DEBUG 30396 --- [trends] [io-8081-exec-10] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Tue May 05 15:43:22 QYZT 2026, status=404, error=Not Found, path=/favicon.ico}]
+2026-05-05T15:43:22.454+05:00 DEBUG 30396 --- [trends] [io-8081-exec-10] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+2026-05-05T15:43:34.325+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : GET "/auth/callback", parameters={}
+2026-05-05T15:43:34.326+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2026-05-05T15:43:34.334+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found for path [auth/callback]
+2026-05-05T15:43:34.334+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource auth/callback for request '/auth/callback'.]
+2026-05-05T15:43:34.334+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
+2026-05-05T15:43:34.335+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for GET "/error", parameters={}
+2026-05-05T15:43:34.335+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.webmvc.autoconfigure.error.BasicErrorController#errorHtml(HttpServletRequest, HttpServletResponse)
+2026-05-05T15:43:34.336+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] o.s.w.s.v.ContentNegotiatingViewResolver : Selected 'text/html' given [text/html, text/html;q=0.8]
+2026-05-05T15:43:34.336+05:00 DEBUG 30396 --- [trends] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  04:11 h
+[INFO] Finished at: 2026-05-05T15:45:39+05:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:4.0.6:run (default-cli) on project trends: Process terminated with exit code: -1 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
