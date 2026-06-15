@@ -719,3 +719,4 @@ Unconditional classes:
 2026-05-06T10:04:31.205+05:00 DEBUG 13412 --- [trends] [nio-8081-exec-1] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json]
 2026-05-06T10:04:31.208+05:00 DEBUG 13412 --- [trends] [nio-8081-exec-1] m.m.a.RequestResponseBodyMethodProcessor : Writing [AlertsResponse[generatedAt=2026-05-06T05:04:31.204670700Z, alerts=[AlertItem[id=alert-livesecurity0, (truncated)...]
 2026-05-06T10:04:31.210+05:00 DEBUG 13412 --- [trends] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2026-05-06T16:30:49.563+05:00  WARN 13412 --- [trends] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=30m20s337ms884µs900ns).

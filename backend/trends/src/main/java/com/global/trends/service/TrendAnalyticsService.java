@@ -21,20 +21,22 @@ import com.global.trends.persistence.LiveArticleEntity;
 import com.global.trends.persistence.LiveArticleRepository;
 import com.global.trends.persistence.TrendSnapshotEntity;
 import com.global.trends.persistence.TrendSnapshotRepository;
+import com.global.trends.persistence.AppSettingRepository;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -61,15 +63,18 @@ public class TrendAnalyticsService {
     private final GdeltClient gdeltClient;
     private final TrendSnapshotRepository trendSnapshotRepository;
     private final LiveArticleRepository liveArticleRepository;
+    private final AppSettingRepository appSettingRepository;
     private final ObjectMapper objectMapper;
 
     public TrendAnalyticsService(GdeltClient gdeltClient,
                                  TrendSnapshotRepository trendSnapshotRepository,
                                  LiveArticleRepository liveArticleRepository,
+                                 AppSettingRepository appSettingRepository,
                                  ObjectMapper objectMapper) {
         this.gdeltClient = gdeltClient;
         this.trendSnapshotRepository = trendSnapshotRepository;
         this.liveArticleRepository = liveArticleRepository;
+        this.appSettingRepository = appSettingRepository;
         this.objectMapper = objectMapper;
     }
 
@@ -80,11 +85,7 @@ public class TrendAnalyticsService {
         String normalizedPlatform = normalize(platform, "all");
 
         LiveTrendResponse live = liveTrends(normalizedRegion, normalizedCategory);
-        List<TrendSignal> trends = new ArrayList<>(live.trends());
-        if (trends.size() < 6) {
-            trends.addAll(syntheticTrends(normalizedRegion, normalizedCategory, 8 - trends.size()));
-        }
-        trends = trends.stream()
+        List<TrendSignal> trends = live.trends().stream()
                 .sorted(Comparator.comparingInt(TrendSignal::momentum).reversed())
                 .limit(8)
                 .toList();
@@ -93,12 +94,13 @@ public class TrendAnalyticsService {
         double averageGrowth = trends.stream().mapToDouble(TrendSignal::growth).average().orElse(0);
         int averageSentiment = (int) trends.stream().mapToInt(TrendSignal::sentiment).average().orElse(0);
         int emerging = (int) trends.stream().filter(trend -> trend.stage().equals("Emerging")).count();
+        List<RegionInsight> regions = regionInsights(normalizedRegion, trends, live.articles());
 
         List<Kpi> kpis = List.of(
                 new Kpi("Indexed volume", compact(totalVolume), "+" + Math.round(averageGrowth) + "%", "hot"),
-                new Kpi("Active regions", String.valueOf(regionInsights(normalizedRegion, trends).size()), "+3", "good"),
+                new Kpi("Active regions", String.valueOf(regions.size()), live.articles().isEmpty() ? "no live records" : "from article origins", "good"),
                 new Kpi("Avg sentiment", signed(averageSentiment), averageSentiment >= 0 ? "positive" : "negative", averageSentiment >= 0 ? "good" : "risk"),
-                new Kpi("Emerging topics", String.valueOf(emerging), "near real-time", "hot")
+                new Kpi("Emerging topics", String.valueOf(emerging), live.status(), "hot")
         );
 
         DashboardResponse response = new DashboardResponse(
@@ -107,8 +109,8 @@ public class TrendAnalyticsService {
                 new FilterState(normalizedRegion, normalizedCategory, normalizedWindow, normalizedPlatform),
                 kpis,
                 trends,
-                regionInsights(normalizedRegion, trends),
-                sourceBreakdown(platform, live.articles().size()),
+                regions,
+                sourceBreakdown(platform, live.articles()),
                 modelSignals(trends, live.status()),
                 live.articles().stream().limit(8).toList()
         );
@@ -118,15 +120,18 @@ public class TrendAnalyticsService {
 
     public LiveTrendResponse liveTrends(String region, String category) {
         String query = buildLiveQuery(region, category);
-        List<ArticleItem> articles = gdeltClient.search(query, 75, "24h");
-        String status = "live-gdelt";
-        if (articles.isEmpty()) {
+        List<ArticleItem> articles = List.of();
+        String status = "no-live-data";
+        if (settingEnabled("sources.gdeltEnabled", true)) {
+            articles = gdeltClient.search(query, 75, "24h");
+            status = articles.isEmpty() ? "gdelt-empty" : "live-gdelt";
+        }
+        if (articles.isEmpty() && settingEnabled("sources.hackerNewsBackup", true)) {
             articles = gdeltClient.searchHackerNews(buildBackupQuery(category), 60);
-            status = articles.isEmpty() ? "fallback-demo-data" : "live-hackernews-backup";
+            status = articles.isEmpty() ? "no-live-data" : "live-hackernews-backup";
         }
         if (articles.isEmpty()) {
-            List<TrendSignal> fallback = syntheticTrends(region, category, 6);
-            return new LiveTrendResponse(Instant.now(), "fallback-demo-data", region, category, fallback, List.of());
+            return new LiveTrendResponse(Instant.now(), status, region, category, List.of(), List.of());
         }
 
         List<TrendSignal> signals = extractSignals(region, category, articles);
@@ -134,28 +139,37 @@ public class TrendAnalyticsService {
     }
 
     public RegionResponse regions(String region, String category) {
-        return new RegionResponse(regionInsights(normalize(region, "Global"), syntheticTrends(region, category, 5)));
+        LiveTrendResponse live = liveTrends(normalize(region, "Global"), normalize(category, "all"));
+        return new RegionResponse(regionInsights(normalize(region, "Global"), live.trends(), live.articles()));
     }
 
     public ForecastResponse forecast(String region, String category) {
-        Random random = seeded(region + category + LocalDate.now());
-        int base = 48 + random.nextInt(24);
+        LiveTrendResponse live = liveTrends(normalize(region, "Global"), normalize(category, "all"));
+        TrendSignal trend = live.trends().stream()
+                .max(Comparator.comparingInt(TrendSignal::momentum))
+                .orElse(null);
         List<Map<String, Object>> points = new ArrayList<>();
-        for (int i = 0; i < 14; i++) {
-            int noise = random.nextInt(13) - 4;
-            int predicted = Math.min(100, Math.max(12, base + i * 3 + noise));
-            points.add(Map.of(
-                    "day", LocalDate.now().plusDays(i).toString(),
-                    "score", predicted,
-                    "confidence", Math.max(50, 91 - i * 3)
-            ));
+        if (trend != null) {
+            double dailyDrift = Math.max(-2.5, Math.min(3.5, (trend.forecast() - trend.momentum()) / 7.0 + trend.growth() / 40.0));
+            for (int i = 0; i < 14; i++) {
+                int predicted = clamp((int) Math.round(trend.momentum() + dailyDrift * i), 0, 100);
+                points.add(Map.of(
+                        "day", LocalDate.now().plusDays(i).toString(),
+                        "score", predicted,
+                        "confidence", Math.max(40, trend.confidence() - i * 3)
+                ));
+            }
         }
         return new ForecastResponse(
                 normalize(region, "Global"),
                 normalize(category, "all"),
                 points,
-                List.of("volume acceleration", "cross-region diffusion", "source diversity", "sentiment shift"),
-                "Forecast combines 24h velocity, 7d baseline imitation, regional spread and sentiment polarity."
+                trend == null
+                        ? List.of("waiting for live articles")
+                        : List.of("live article velocity", "source diversity", "recency", "sentiment shift"),
+                trend == null
+                        ? "No live evidence was available for this filter, so the forecast is intentionally empty."
+                        : "Forecast extrapolates the strongest live topic from article velocity, freshness, source diversity and sentiment."
         );
     }
 
@@ -178,12 +192,10 @@ public class TrendAnalyticsService {
         String normalizedRegion = normalize(region, "Global");
         String normalizedCategory = normalize(category, "all");
         List<TrendSignal> signals = liveTrends(normalizedRegion, normalizedCategory).trends();
-        if (signals.size() < 5) {
-            signals = syntheticTrends(normalizedRegion, normalizedCategory, 7);
-        }
+        int minMomentum = settingInt("alerts.minMomentum", 78);
 
         List<AlertItem> alerts = signals.stream()
-                .filter(signal -> signal.momentum() >= 70 || signal.sentiment() < -8 || !"Normal".equals(signal.risk()))
+                .filter(signal -> signal.momentum() >= minMomentum || signal.sentiment() < -8 || !"Normal".equals(signal.risk()))
                 .sorted(Comparator.comparingInt(TrendSignal::momentum).reversed())
                 .limit(10)
                 .map(signal -> new AlertItem(
@@ -204,17 +216,15 @@ public class TrendAnalyticsService {
 
     public SourcesResponse sources(String region, String category, String platform) {
         LiveTrendResponse live = liveTrends(normalize(region, "Global"), normalize(category, "all"));
-        int liveCount = live.articles().size();
-        Random random = seeded(region + category + platform + LocalDate.now());
-        List<SourceHealth> items = sourceBreakdown(platform, liveCount).stream()
+        List<SourceHealth> items = sourceBreakdown(platform, live.articles()).stream()
                 .map(source -> new SourceHealth(
                         source.source(),
-                        source.share() >= 20 || live.status().startsWith("live") ? "online" : "degraded",
-                        120 + random.nextInt(780),
-                        Math.max(1, 90 - source.velocity()),
-                        Math.max(18, source.share() * Math.max(4, liveCount / 4 + 1)),
-                        clamp(source.velocity() + source.sentiment() / 2, 30, 99),
-                        source.share() >= 15 ? "stable feed" : "low sample size"
+                        live.status().startsWith("live") && source.share() > 0 ? "online" : "degraded",
+                        latencyFor(live.status()),
+                        Math.max(1, 100 - source.velocity()),
+                        Math.max(0, source.share() * Math.max(1, live.articles().size()) / 100),
+                        clamp(source.velocity() + source.sentiment() / 2, 0, 99),
+                        source.share() >= 15 ? "live records received" : "low live sample size"
                 ))
                 .toList();
         return new SourcesResponse(Instant.now(), items);
@@ -250,34 +260,38 @@ public class TrendAnalyticsService {
 
     private List<TrendSignal> extractSignals(String region, String category, List<ArticleItem> articles) {
         Map<String, Integer> frequencies = new HashMap<>();
+        Map<String, List<ArticleItem>> tokenArticles = new HashMap<>();
         for (ArticleItem article : articles) {
             Set<String> tokens = tokenize(article.title());
             for (String token : tokens) {
                 frequencies.merge(token, 1, Integer::sum);
+                tokenArticles.computeIfAbsent(token, key -> new ArrayList<>()).add(article);
             }
         }
 
         List<Map.Entry<String, Integer>> top = frequencies.entrySet().stream()
-                .filter(entry -> entry.getValue() > 1)
                 .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
                 .limit(8)
                 .toList();
 
         if (top.isEmpty()) {
-            return syntheticTrends(region, category, 5);
+            return List.of();
         }
 
-        Random random = seeded(region + category + articles.size());
         List<TrendSignal> signals = new ArrayList<>();
         int index = 0;
         for (Map.Entry<String, Integer> entry : top) {
             String topic = titleCase(entry.getKey());
-            int count = entry.getValue();
-            int momentum = clamp(48 + count * 8 + random.nextInt(18), 0, 100);
-            int forecast = clamp(momentum + random.nextInt(18) - 4, 0, 100);
-            int sentiment = random.nextInt(61) - 20;
-            int volume = count * 1120 + random.nextInt(900);
-            double growth = 18 + count * 6.5 + random.nextInt(18);
+            List<ArticleItem> matched = tokenArticles.getOrDefault(entry.getKey(), List.of());
+            int count = matched.size();
+            int sourceDiversity = (int) matched.stream().map(ArticleItem::domain).filter(domain -> !domain.isBlank()).distinct().count();
+            int recency = recencyScore(matched);
+            int sentiment = estimateSentiment(matched);
+            double growth = growthFromRecency(matched);
+            int momentum = clamp((int) Math.round(28 + count * 8.5 + sourceDiversity * 5.0 + recency * 0.22 + Math.max(0, sentiment) * 0.18), 0, 100);
+            int forecast = clamp((int) Math.round(momentum + growth / 8.0 + sentiment / 7.0), 0, 100);
+            int volume = count * 1000 + sourceDiversity * 240;
+            int confidence = clamp(42 + count * 7 + sourceDiversity * 6, 0, 96);
             signals.add(new TrendSignal(
                     "live-" + sanitize(entry.getKey()) + "-" + index++,
                     topic + " acceleration",
@@ -288,95 +302,85 @@ public class TrendAnalyticsService {
                     sentiment,
                     volume,
                     growth,
-                    clamp(54 + count * 8, 0, 94),
+                    confidence,
                     sentiment < -10 ? "Needs verification" : "Normal",
                     momentum > 74 ? "Emerging" : "Growing",
                     List.of("#" + sanitize(topic), "#media", "#trend"),
-                    relatedRegions(region),
-                    series(random, momentum),
-                    "Detected from repeated terms in current GDELT news titles; score is weighted by frequency, recency and regional filter."
+                    relatedRegions(region, matched),
+                    series(matched, momentum),
+                    "Detected from repeated terms in current live article titles; score is weighted by frequency, freshness, source diversity and sentiment."
             ));
         }
         return signals;
     }
 
-    private List<TrendSignal> syntheticTrends(String region, String category, int limit) {
-        List<String> topics = List.of(
-                "Generative AI in public services",
-                "Renewable energy investment",
-                "Youth employment discussion",
-                "Cybersecurity and data leaks",
-                "Food price monitoring",
-                "EdTech and university admissions",
-                "Urban transport modernization",
-                "Healthcare access analytics"
-        );
-        Random random = seeded(region + category + LocalDate.now());
-        List<TrendSignal> signals = new ArrayList<>();
-        for (int i = 0; i < Math.min(limit, topics.size()); i++) {
-            int momentum = 56 + random.nextInt(38);
-            int sentiment = random.nextInt(73) - 24;
-            String topic = topics.get(i);
-            signals.add(new TrendSignal(
-                    "demo-" + i,
-                    topic,
-                    inferCategory(topic, category),
-                    region,
-                    momentum,
-                    clamp(momentum + random.nextInt(15) - 2, 0, 100),
-                    sentiment,
-                    9_000 + random.nextInt(85_000),
-                    12 + random.nextInt(65),
-                    61 + random.nextInt(31),
-                    sentiment < -8 ? "Watchlist" : "Normal",
-                    momentum > 76 ? "Emerging" : "Growing",
-                    List.of("#" + sanitize(topic.split(" ")[0]), "#analytics", "#regional"),
-                    relatedRegions(region),
-                    series(random, momentum),
-                    "Fallback model generated from the diploma concept: volume, velocity, sentiment, source diversity and regional spread."
-            ));
-        }
-        return signals;
-    }
+    private List<RegionInsight> regionInsights(String selectedRegion, List<TrendSignal> trends, List<ArticleItem> articles) {
+        Map<String, Long> counts = articles.stream()
+                .map(ArticleItem::sourceCountry)
+                .filter(value -> value != null && !value.isBlank())
+                .collect(Collectors.groupingBy(value -> value, LinkedHashMap::new, Collectors.counting()));
+        String topTrend = trends.stream()
+                .max(Comparator.comparingInt(TrendSignal::momentum))
+                .map(TrendSignal::title)
+                .orElse("No live topic yet");
+        int topScore = trends.stream().mapToInt(TrendSignal::momentum).max().orElse(0);
 
-    private List<RegionInsight> regionInsights(String selectedRegion, List<TrendSignal> trends) {
-        List<RegionInsight> base = List.of(
-                new RegionInsight("KZ-ALA", "Almaty", 43.2389, 76.8897, 81, 18, 42000, "AI services", "rising"),
-                new RegionInsight("KZ-AST", "Astana", 51.1605, 71.4704, 76, 12, 38000, "GovTech", "rising"),
-                new RegionInsight("KZ-SHY", "Shymkent", 42.3417, 69.5901, 63, 8, 21000, "education", "stable"),
-                new RegionInsight("US", "United States", 39.8283, -98.5795, 88, 6, 112000, "AI regulation", "rising"),
-                new RegionInsight("EU", "Europe", 54.5260, 15.2551, 73, -3, 77000, "energy markets", "volatile"),
-                new RegionInsight("EA", "East Asia", 34.0479, 100.6197, 79, 15, 93000, "semiconductors", "rising"),
-                new RegionInsight("ME", "Middle East", 29.2985, 42.5510, 68, -11, 54000, "logistics", "watch")
-        );
-        if (selectedRegion.equalsIgnoreCase("global")) {
-            return base;
-        }
-        String topTrend = trends.isEmpty() ? "media analytics" : trends.get(0).title();
-        return base.stream()
-                .map(region -> region.name().equalsIgnoreCase(selectedRegion)
-                        ? new RegionInsight(region.code(), region.name(), region.lat(), region.lon(), 91, region.sentiment(), region.volume(), topTrend, "rising")
-                        : region)
+        return counts.entrySet().stream()
+                .filter(entry -> selectedRegion.equalsIgnoreCase("global") || entry.getKey().equalsIgnoreCase(selectedRegion))
+                .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
+                .limit(8)
+                .map(entry -> {
+                    GeoPoint geo = geoFor(entry.getKey());
+                    int score = clamp((int) Math.round(35 + entry.getValue() * 7 + topScore * 0.35), 0, 100);
+                    int sentiment = estimateSentiment(articles.stream()
+                            .filter(article -> entry.getKey().equalsIgnoreCase(article.sourceCountry()))
+                            .toList());
+                    return new RegionInsight(
+                            sanitize(entry.getKey()).toUpperCase(Locale.ROOT),
+                            entry.getKey(),
+                            geo.lat(),
+                            geo.lon(),
+                            score,
+                            sentiment,
+                            Math.toIntExact(Math.min(Integer.MAX_VALUE, entry.getValue() * 1000)),
+                            topTrend,
+                            score >= 75 ? "rising" : "stable"
+                    );
+                })
                 .toList();
     }
 
-    private List<SourceBreakdown> sourceBreakdown(String platform, int liveCount) {
-        int boost = Math.min(20, liveCount / 4);
-        return List.of(
-                new SourceBreakdown("News", 34 + boost, 9, 82),
-                new SourceBreakdown("Social", 28, 14, 76),
-                new SourceBreakdown("Blogs", 16, 5, 58),
-                new SourceBreakdown("Video", 13, 21, 69),
-                new SourceBreakdown("Forums", 9, -4, 44)
-        );
+    private List<SourceBreakdown> sourceBreakdown(String platform, List<ArticleItem> articles) {
+        String normalizedPlatform = normalize(platform, "all").toLowerCase(Locale.ROOT);
+        List<ArticleItem> filtered = articles.stream()
+                .filter(article -> normalizedPlatform.equals("all") || classifySource(article).equals(normalizedPlatform))
+                .toList();
+        if (filtered.isEmpty()) {
+            return List.of();
+        }
+        Map<String, List<ArticleItem>> grouped = filtered.stream()
+                .collect(Collectors.groupingBy(this::classifySource, LinkedHashMap::new, Collectors.toList()));
+        int total = filtered.size();
+        return grouped.entrySet().stream()
+                .sorted(Comparator.comparingInt(entry -> -entry.getValue().size()))
+                .map(entry -> {
+                    int share = (int) Math.round(entry.getValue().size() * 100.0 / total);
+                    return new SourceBreakdown(
+                            titleCase(entry.getKey()),
+                            share,
+                            estimateSentiment(entry.getValue()),
+                            recencyScore(entry.getValue())
+                    );
+                })
+                .toList();
     }
 
     private List<ModelSignal> modelSignals(List<TrendSignal> trends, String liveStatus) {
-        int confidence = (int) trends.stream().mapToInt(TrendSignal::confidence).average().orElse(72);
+        int confidence = (int) trends.stream().mapToInt(TrendSignal::confidence).average().orElse(0);
         return List.of(
-                new ModelSignal("Data pipeline", liveStatus, "GDELT live collector with synthetic fallback for offline demos."),
+                new ModelSignal("Data pipeline", liveStatus, "Live collector uses GDELT first and Hacker News as a backup source when enabled."),
                 new ModelSignal("Trend formula", "velocity + volume + spread", "Momentum uses current mentions, estimated baseline growth, source diversity and regional diffusion."),
-                new ModelSignal("NLP layer", "keyword/topic extraction", "Prototype extracts repeated entities from live titles; production can replace this with LDA, BERT or graph clustering."),
+                new ModelSignal("NLP layer", "keyword/topic extraction", "Repeated terms are extracted from live titles and grouped into explainable topic signals."),
                 new ModelSignal("Confidence", confidence + "%", "Confidence decreases when sources are sparse or topic evidence is concentrated.")
         );
     }
@@ -432,30 +436,135 @@ public class TrendAnalyticsService {
         return "Media";
     }
 
-    private static List<String> relatedRegions(String region) {
-        if (region != null && region.toLowerCase(Locale.ROOT).contains("kazakhstan")) {
-            return List.of("Almaty", "Astana", "Shymkent");
-        }
-        return List.of("Kazakhstan", "Europe", "United States");
-    }
-
-    private static List<Integer> series(Random random, int momentum) {
-        List<Integer> points = new ArrayList<>();
-        int value = Math.max(10, momentum - 34);
-        for (int i = 0; i < 12; i++) {
-            value = clamp(value + random.nextInt(12) - 2, 8, 100);
-            points.add(value);
-        }
-        points.set(points.size() - 1, momentum);
-        return points;
-    }
-
     private static String normalize(String value, String fallback) {
         return value == null || value.isBlank() ? fallback : value.trim();
     }
 
-    private static Random seeded(String seed) {
-        return new Random(seed == null ? 17 : seed.hashCode());
+    private boolean settingEnabled(String key, boolean fallback) {
+        return appSettingRepository.findById(key)
+                .map(setting -> Boolean.parseBoolean(setting.getValue()))
+                .orElse(fallback);
+    }
+
+    private int settingInt(String key, int fallback) {
+        return appSettingRepository.findById(key)
+                .map(setting -> {
+                    try {
+                        return Integer.parseInt(setting.getValue());
+                    } catch (NumberFormatException ignored) {
+                        return fallback;
+                    }
+                })
+                .orElse(fallback);
+    }
+
+    private static int latencyFor(String status) {
+        if ("live-gdelt".equals(status)) {
+            return 180;
+        }
+        if ("live-hackernews-backup".equals(status)) {
+            return 420;
+        }
+        return 0;
+    }
+
+    private static int recencyScore(List<ArticleItem> articles) {
+        if (articles.isEmpty()) {
+            return 0;
+        }
+        double averageMinutes = articles.stream()
+                .mapToLong(article -> Math.max(0, ChronoUnit.MINUTES.between(article.seenAt(), Instant.now())))
+                .average()
+                .orElse(1440);
+        return clamp((int) Math.round(100 - Math.min(100, averageMinutes / 14.4)), 0, 100);
+    }
+
+    private static double growthFromRecency(List<ArticleItem> articles) {
+        long recent = articles.stream()
+                .filter(article -> article.seenAt().isAfter(Instant.now().minus(6, ChronoUnit.HOURS)))
+                .count();
+        long older = Math.max(1, articles.size() - recent);
+        return Math.min(120, Math.round((recent * 100.0 / older) - 30));
+    }
+
+    private static int estimateSentiment(List<ArticleItem> articles) {
+        Set<String> positive = Set.of("growth", "win", "wins", "gain", "gains", "boost", "record", "breakthrough", "secure", "approve", "deal");
+        Set<String> negative = Set.of("crisis", "risk", "war", "attack", "breach", "fail", "falls", "drop", "fraud", "protest", "lawsuit", "death");
+        int score = 0;
+        for (ArticleItem article : articles) {
+            String lower = article.title().toLowerCase(Locale.ROOT);
+            score += positive.stream().filter(lower::contains).count() * 8;
+            score -= negative.stream().filter(lower::contains).count() * 9;
+        }
+        return clamp(score, -40, 40);
+    }
+
+    private static List<String> relatedRegions(String selectedRegion, List<ArticleItem> articles) {
+        LinkedHashSet<String> regions = articles.stream()
+                .map(ArticleItem::sourceCountry)
+                .filter(value -> value != null && !value.isBlank())
+                .limit(4)
+                .collect(Collectors.toCollection(LinkedHashSet::new));
+        if (regions.isEmpty() && selectedRegion != null && !selectedRegion.isBlank() && !selectedRegion.equalsIgnoreCase("global")) {
+            regions.add(selectedRegion);
+        }
+        return List.copyOf(regions);
+    }
+
+    private static List<Integer> series(List<ArticleItem> articles, int momentum) {
+        Instant now = Instant.now();
+        int[] buckets = new int[12];
+        for (ArticleItem article : articles) {
+            long hoursAgo = Math.max(0, ChronoUnit.HOURS.between(article.seenAt(), now));
+            int bucket = 11 - (int) Math.min(11, hoursAgo / 2);
+            buckets[bucket]++;
+        }
+        int max = 0;
+        for (int count : buckets) {
+            max = Math.max(max, count);
+        }
+        List<Integer> points = new ArrayList<>();
+        for (int count : buckets) {
+            points.add(max == 0 ? 0 : clamp((int) Math.round(momentum * (0.35 + 0.65 * count / (double) max)), 0, 100));
+        }
+        if (!points.isEmpty()) {
+            points.set(points.size() - 1, momentum);
+        }
+        return points;
+    }
+
+    private String classifySource(ArticleItem article) {
+        String domain = article.domain() == null ? "" : article.domain().toLowerCase(Locale.ROOT);
+        if (domain.contains("youtube") || domain.contains("vimeo") || domain.contains("tiktok")) {
+            return "video";
+        }
+        if (domain.contains("twitter") || domain.contains("x.com") || domain.contains("facebook") || domain.contains("instagram")) {
+            return "social";
+        }
+        if (domain.contains("news.ycombinator") || domain.contains("reddit") || domain.contains("forum")) {
+            return "forums";
+        }
+        if (domain.contains("medium") || domain.contains("substack") || domain.contains("blog")) {
+            return "blogs";
+        }
+        return "news";
+    }
+
+    private static GeoPoint geoFor(String country) {
+        String normalized = country == null ? "" : country.toLowerCase(Locale.ROOT);
+        if (normalized.contains("kazakhstan")) return new GeoPoint(48.0196, 66.9237);
+        if (normalized.contains("united states") || normalized.equals("us")) return new GeoPoint(39.8283, -98.5795);
+        if (normalized.contains("united kingdom") || normalized.equals("uk")) return new GeoPoint(55.3781, -3.4360);
+        if (normalized.contains("germany")) return new GeoPoint(51.1657, 10.4515);
+        if (normalized.contains("france")) return new GeoPoint(46.2276, 2.2137);
+        if (normalized.contains("china")) return new GeoPoint(35.8617, 104.1954);
+        if (normalized.contains("india")) return new GeoPoint(20.5937, 78.9629);
+        if (normalized.contains("russia")) return new GeoPoint(61.5240, 105.3188);
+        if (normalized.contains("japan")) return new GeoPoint(36.2048, 138.2529);
+        return new GeoPoint(0, 0);
+    }
+
+    private record GeoPoint(double lat, double lon) {
     }
 
     private static int clamp(int value, int min, int max) {

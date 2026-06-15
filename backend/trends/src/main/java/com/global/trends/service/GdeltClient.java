@@ -86,6 +86,14 @@ public class GdeltClient {
     }
 
     public List<ArticleItem> searchHackerNews(String query, int maxRecords) {
+        List<ArticleItem> queried = searchHackerNewsOnce(query, maxRecords);
+        if (!queried.isEmpty() || query == null || query.isBlank()) {
+            return queried;
+        }
+        return searchHackerNewsOnce("", maxRecords);
+    }
+
+    private List<ArticleItem> searchHackerNewsOnce(String query, int maxRecords) {
         try {
             UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(HN_SEARCH_API)
                     .queryParam("tags", "story")

@@ -47,36 +47,17 @@ const filtersConfig = {
   platform: ['all', 'news', 'social', 'video', 'forums'],
 };
 
-const fallbackData = {
+const emptyData = {
   generatedAt: new Date().toISOString(),
-  liveStatus: 'frontend-demo-data',
+  liveStatus: 'not-loaded',
   filters: { region: 'Global', category: 'all', window: '24h', platform: 'all' },
   kpis: [
-    { label: 'Indexed volume', value: '284K', delta: '+31%', tone: 'hot' },
-    { label: 'Active regions', value: '7', delta: '+3', tone: 'good' },
-    { label: 'Avg sentiment', value: '+12', delta: 'positive', tone: 'good' },
-    { label: 'Emerging topics', value: '4', delta: 'near real-time', tone: 'hot' },
+    { label: 'Indexed volume', value: '0', delta: 'waiting for live data', tone: 'good' },
+    { label: 'Active regions', value: '0', delta: 'from article origins', tone: 'good' },
+    { label: 'Avg sentiment', value: '0', delta: 'no samples', tone: 'good' },
+    { label: 'Emerging topics', value: '0', delta: 'no live records', tone: 'hot' },
   ],
-  trends: [
-    {
-      id: 'fallback-ai',
-      title: 'Generative AI in public services',
-      category: 'AI',
-      region: 'Global',
-      momentum: 91,
-      forecast: 96,
-      sentiment: 22,
-      volume: 82000,
-      growth: 63,
-      confidence: 88,
-      risk: 'Normal',
-      stage: 'Emerging',
-      hashtags: ['#AI', '#GovTech', '#media'],
-      relatedRegions: ['Kazakhstan', 'Europe', 'United States'],
-      series: [33, 37, 44, 51, 58, 64, 70, 76, 82, 87, 90, 91],
-      explanation: 'Demo signal based on volume, velocity, region spread and sentiment.',
-    },
-  ],
+  trends: [],
   regions: [],
   sources: [],
   modelSignals: [],
@@ -133,7 +114,7 @@ function App() {
     platform: 'all',
   });
   const [query, setQuery] = useState('');
-  const [data, setData] = useState(fallbackData);
+  const [data, setData] = useState(emptyData);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -245,7 +226,7 @@ function fetchDashboard(filters, setLoading, setData, setError) {
       setError('');
     })
     .catch((error) => {
-      setData(fallbackData);
+      setData({ ...emptyData, generatedAt: new Date().toISOString(), liveStatus: 'backend-unavailable' });
       setError(`Backend unavailable: ${error.message}`);
     })
     .finally(() => setLoading(false));
@@ -321,14 +302,14 @@ function TopBar({ page, user }) {
         <h1>{titleForPage(page)}</h1>
       </div>
       <div className="top-actions">
-        <span className="status-pill demo"><span /> {user.role}</span>
+        <span className="status-pill role"><span /> {user.role}</span>
       </div>
     </header>
   );
 }
 
 function DashboardPage({ data, filters, setFilters, query, setQuery, visibleTrends, loading, refresh }) {
-  const featured = visibleTrends[0] || fallbackData.trends[0];
+  const featured = visibleTrends[0] || null;
   return (
     <>
       <section className="hero-panel compact-hero">
@@ -351,15 +332,22 @@ function DashboardPage({ data, filters, setFilters, query, setQuery, visibleTren
           <PanelHeader icon={TrendingUp} title="Emerging Trends" action={`${visibleTrends.length} signals`} />
           <div className="trend-stack">
             {visibleTrends.map((trend) => <TrendCard key={trend.id} trend={trend} />)}
+            {!visibleTrends.length && <div className="empty-state">No live trend signals for the selected filters.</div>}
           </div>
         </div>
         <div className="panel">
-          <PanelHeader icon={BrainCircuit} title="Forecast" action={`${featured.forecast}%`} />
-          <ForecastChart series={featured.series || []} forecast={featured.forecast} />
-          <div className="forecast-copy">
-            <b>{featured.title}</b>
-            <span>{featured.explanation}</span>
-          </div>
+          <PanelHeader icon={BrainCircuit} title="Forecast" action={featured ? `${featured.forecast}%` : 'no signal'} />
+          {featured ? (
+            <>
+              <ForecastChart series={featured.series || []} forecast={featured.forecast} />
+              <div className="forecast-copy">
+                <b>{featured.title}</b>
+                <span>{featured.explanation}</span>
+              </div>
+            </>
+          ) : (
+            <div className="empty-state">Forecast appears after live articles produce a topic signal.</div>
+          )}
         </div>
         <div className="panel region-panel">
           <PanelHeader icon={Globe2} title="Regional Heat" action={data.filters?.region || filters.region} />
@@ -561,7 +549,11 @@ function ForecastLabPage({ filters, setFilters, data }) {
             </button>
           ))}
         </div>
-        <ForecastChart series={series} forecast={series.at(-1) || 82} />
+        {series.length ? (
+          <ForecastChart series={series} forecast={series.at(-1)} />
+        ) : (
+          <div className="empty-state">No forecast points yet because the selected filter has no live topic signal.</div>
+        )}
       </div>
       <div className="panel">
         <PanelHeader icon={BrainCircuit} title="Model Drivers" action="14 day view" />
@@ -638,6 +630,7 @@ function SourcesPage({ filters }) {
               <p>{source.issue}</p>
             </article>
           ))}
+          {!sources.length && <div className="empty-state">No live source records for the selected filters.</div>}
         </div>
       </div>
       <div className="panel">
@@ -648,10 +641,10 @@ function SourcesPage({ filters }) {
         </div>
       </div>
       <div className="panel">
-        <PanelHeader icon={Layers3} title="Connector Backlog" action="next features" />
+        <PanelHeader icon={Layers3} title="Live Connectors" action="configured" />
         <div className="model-list">
-          <article><strong>Telegram channels</strong><span>planned</span><p>Useful for local trend discovery in Kazakhstan.</p></article>
-          <article><strong>RSS registry</strong><span>planned</span><p>Admin-managed source catalog for trusted media.</p></article>
+          <article><strong>GDELT DOC API</strong><span>primary</span><p>Queries global news articles for current trend evidence.</p></article>
+          <article><strong>Hacker News Algolia</strong><span>backup</span><p>Provides technology-heavy live stories when GDELT has no matches.</p></article>
         </div>
       </div>
     </section>
@@ -765,7 +758,6 @@ function AdminPage({ currentUser, onSelfDeleted }) {
       return (
         <select value={setting.value} onChange={(event) => editSetting(setting.key, event.target.value)}>
           <option value="research">research</option>
-          <option value="demo">demo</option>
           <option value="production">production</option>
         </select>
       );
@@ -929,11 +921,11 @@ function KpiGrid({ kpis }) {
 }
 
 function StatusPill({ status }) {
-  const live = status === 'live-gdelt' || status === 'live-hackernews-backup';
+  const live = status?.startsWith('live');
   return (
-    <span className={`status-pill ${live ? 'live' : 'demo'}`}>
+    <span className={`status-pill ${live ? 'live' : 'offline'}`}>
       <span />
-      {live ? status : status || 'Demo mode'}
+      {status || 'not loaded'}
     </span>
   );
 }
@@ -1044,14 +1036,12 @@ function ForecastChart({ series, forecast }) {
 }
 
 function RegionMap({ regions }) {
-  const items = regions.length ? regions : [
-    { code: 'KZ-ALA', name: 'Almaty', trendScore: 81, sentiment: 18, volume: 42000, topTrend: 'AI services', forecast: 'rising' },
-    { code: 'US', name: 'United States', trendScore: 88, sentiment: 6, volume: 112000, topTrend: 'AI regulation', forecast: 'rising' },
-    { code: 'EU', name: 'Europe', trendScore: 73, sentiment: -3, volume: 77000, topTrend: 'energy markets', forecast: 'volatile' },
-  ];
+  if (!regions.length) {
+    return <div className="empty-state">No region evidence from live articles for the selected filters.</div>;
+  }
   return (
     <div className="region-list">
-      {items.map((region) => (
+      {regions.map((region) => (
         <article key={region.code} className="region-item">
           <div className="region-pin"><MapPin size={16} /></div>
           <div>
@@ -1066,14 +1056,12 @@ function RegionMap({ regions }) {
 }
 
 function SourceList({ sources }) {
-  const items = sources.length ? sources : [
-    { source: 'News', share: 42, sentiment: 9, velocity: 82 },
-    { source: 'Social', share: 28, sentiment: 14, velocity: 76 },
-    { source: 'Video', share: 13, sentiment: 21, velocity: 69 },
-  ];
+  if (!sources.length) {
+    return <div className="empty-state">No live source records for this filter.</div>;
+  }
   return (
     <div className="source-list">
-      {items.map((source) => (
+      {sources.map((source) => (
         <MetricBar key={source.source} label={`${source.source} / velocity ${source.velocity}`} value={source.share} suffix={`${source.share}%`} />
       ))}
     </div>
@@ -1081,13 +1069,12 @@ function SourceList({ sources }) {
 }
 
 function ModelSignals({ items }) {
-  const fallback = [
-    { name: 'Data pipeline', value: 'demo', description: 'Spring collector with live API fallback.' },
-    { name: 'Trend formula', value: 'velocity + volume', description: 'Weighted score for topic acceleration.' },
-  ];
+  if (!items.length) {
+    return <div className="empty-state">Model diagnostics will appear after the backend responds.</div>;
+  }
   return (
     <div className="model-list">
-      {(items.length ? items : fallback).map((item) => (
+      {items.map((item) => (
         <article key={item.name}>
           <strong>{item.name}</strong>
           <span>{item.value}</span>

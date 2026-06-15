@@ -118,7 +118,7 @@ public class AdminService {
 
     private void ensureDefaults() {
         Map<String, AppSettingEntity> defaults = Map.of(
-                "system.mode", new AppSettingEntity("system.mode", "research", "select", "System operating mode: research, demo or production"),
+                "system.mode", new AppSettingEntity("system.mode", "production", "select", "System operating mode: research or production"),
                 "trend.refreshSeconds", new AppSettingEntity("trend.refreshSeconds", "60", "number", "Dashboard refresh interval in seconds"),
                 "trend.defaultRegion", new AppSettingEntity("trend.defaultRegion", "Global", "text", "Default region selected for new users"),
                 "alerts.minMomentum", new AppSettingEntity("alerts.minMomentum", "78", "number", "Minimum momentum score for alerting"),
