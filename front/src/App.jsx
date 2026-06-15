@@ -536,6 +536,15 @@ function ForecastLabPage({ filters, setFilters, data }) {
   const points = forecast?.points || [];
   const series = points.map((point) => Number(point.score || 0));
   const drivers = forecast?.drivers || ['volume acceleration', 'source diversity', 'sentiment shift'];
+  const firstPoint = points[0] || null;
+  const lastPoint = points.at(-1) || null;
+  const averageConfidence = points.length
+    ? Math.round(points.reduce((sum, point) => sum + Number(point.confidence || 0), 0) / points.length)
+    : 0;
+  const trendDirection = firstPoint && lastPoint
+    ? Number(lastPoint.score || 0) - Number(firstPoint.score || 0)
+    : 0;
+  const trendLabel = trendDirection > 3 ? 'rising' : trendDirection < -3 ? 'falling' : 'stable';
 
   return (
     <section className="page-grid">
@@ -550,7 +559,39 @@ function ForecastLabPage({ filters, setFilters, data }) {
           ))}
         </div>
         {series.length ? (
-          <ForecastChart series={series} forecast={series.at(-1)} />
+          <div className="forecast-lab-layout">
+            <ForecastChart series={series} forecast={series.at(-1)} pointData={points} detailed />
+            <aside className="forecast-explainer">
+              <span className="section-kicker">Chart guide</span>
+              <h3>{trendLabel} 14-day trend</h3>
+              <p>
+                The line shows predicted trend score from 0 to 100. Higher values mean the topic is expected to stay more visible in live sources.
+              </p>
+              <div className="forecast-stat-grid">
+                <div>
+                  <span>Start</span>
+                  <strong>{Number(firstPoint?.score || 0)}%</strong>
+                  <small>{firstPoint?.day || 'day 1'}</small>
+                </div>
+                <div>
+                  <span>End</span>
+                  <strong>{Number(lastPoint?.score || 0)}%</strong>
+                  <small>{lastPoint?.day || 'day 14'}</small>
+                </div>
+                <div>
+                  <span>Change</span>
+                  <strong>{trendDirection > 0 ? '+' : ''}{trendDirection}</strong>
+                  <small>score points</small>
+                </div>
+                <div>
+                  <span>Confidence</span>
+                  <strong>{averageConfidence}%</strong>
+                  <small>average</small>
+                </div>
+              </div>
+              <p className="forecast-note">{forecast?.explanation || 'Forecast combines velocity, source diversity, recency and sentiment.'}</p>
+            </aside>
+          </div>
         ) : (
           <div className="empty-state">No forecast points yet because the selected filter has no live topic signal.</div>
         )}
@@ -1007,18 +1048,29 @@ function MetricBar({ label, value, suffix }) {
   );
 }
 
-function ForecastChart({ series, forecast }) {
-  const points = series.length ? series : [21, 28, 36, 42, 50, 58, 63, 71, 79, forecast || 82];
+function ForecastChart({ series, forecast, pointData = [], detailed = false }) {
+  const values = series.length ? series : [21, 28, 36, 42, 50, 58, 63, 71, 79, forecast || 82];
   const width = 420;
   const height = 176;
-  const path = points.map((value, index) => {
-    const x = (index / Math.max(1, points.length - 1)) * width;
+  const coordinates = values.map((value, index) => {
+    const x = (index / Math.max(1, values.length - 1)) * width;
     const y = height - (value / 100) * height;
+    return { x, y, value, index, data: pointData[index] };
+  });
+  const path = coordinates.map((point, index) => {
+    const x = point.x;
+    const y = point.y;
     return `${index === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
   }).join(' ');
+  const labelIndexes = detailed
+    ? new Set([0, Math.floor((values.length - 1) / 2), values.length - 1])
+    : new Set();
+  const pointSummary = detailed
+    ? coordinates.filter((point) => point.index % 3 === 0 || point.index === values.length - 1)
+    : [];
 
   return (
-    <div className="chart-wrap">
+    <div className={detailed ? 'chart-wrap detailed-chart' : 'chart-wrap'}>
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Forecast line chart">
         <defs>
           <linearGradient id="lineGradient" x1="0" x2="1">
@@ -1027,10 +1079,48 @@ function ForecastChart({ series, forecast }) {
             <stop offset="100%" stopColor="#e25555" />
           </linearGradient>
         </defs>
-        {[0, 1, 2, 3].map((line) => <path key={line} className="grid-line" d={`M 0 ${line * 44} H ${width}`} />)}
+        {[0, 1, 2, 3, 4].map((line) => <path key={line} className="grid-line" d={`M 0 ${line * 44} H ${width}`} />)}
+        {detailed && [100, 75, 50, 25, 0].map((tick) => (
+          <text key={tick} className="chart-axis-label" x="4" y={height - (tick / 100) * height + 12}>{tick}</text>
+        ))}
         <path className="area" d={`${path} L ${width} ${height} L 0 ${height} Z`} />
         <path className="forecast-line" d={path} />
+        {detailed && coordinates.map((point) => (
+          <g key={point.index}>
+            <circle className="forecast-point" cx={point.x} cy={point.y} r="4.5" />
+            {labelIndexes.has(point.index) && (
+              <g>
+                <rect
+                  className="forecast-point-label-bg"
+                  x={Math.min(Math.max(point.x - 25, 4), width - 54)}
+                  y={Math.max(point.y - 34, 4)}
+                  width="50"
+                  height="22"
+                  rx="6"
+                />
+                <text
+                  className="forecast-point-label"
+                  x={Math.min(Math.max(point.x, 29), width - 29)}
+                  y={Math.max(point.y - 19, 19)}
+                >
+                  {Math.round(point.value)}%
+                </text>
+              </g>
+            )}
+          </g>
+        ))}
       </svg>
+      {detailed && (
+        <div className="forecast-point-strip">
+          {pointSummary.map((point) => (
+            <article key={point.index}>
+              <strong>Day {point.index + 1}</strong>
+              <span>{Math.round(point.value)} score</span>
+              <small>{point.data?.confidence ?? 0}% confidence</small>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
